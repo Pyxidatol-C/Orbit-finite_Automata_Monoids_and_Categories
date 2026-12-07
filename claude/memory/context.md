@@ -288,3 +288,33 @@
   - W → Y′ in Claim 27.
   - 28 pages.
 - Transfer Lemma: y → y′ (user request, 2026-12-06), then superseded: at the user's suggestion the injection was reversed to y ∈ Y ⊆ X ↦ ⌜y⌝ ∈ X′, guarded by ⌜y⌝f′ ∈ ⌜Y⌝. All three uses (Claim 11, Lemma 24(b), Claim 26) are now tagging maps. Build: 28 pages, clean. Backup: scratchpad/MT26-v5-before-reverse.tex.
+- Sixth round (2026-12-06/07), details in v5/README.md under "Sixth round":
+  - The user's nine items. Lemma 1 moved to the end of §1.1. Set lemma (b) restated for S ⊇ supp(X). Fixing Lemma proof rewritten for the user's new (a)–(d), and all citations relettered. Transfer Lemma and Lemma 8(a) proofs tidied. Claim 10's TODOs became a three-stage support bound. Claim 11's second case rewritten.
+  - New figures: Claim 10 with five generators; the Claim 11 dichotomy; the g staircase; a Venn diagram.
+  - Answered in chat: #_T only for T ⊇ supp(X) would be worse. The set lemma (b) does specialise to T = S. And (f_1/Z)(f_2/Z) ≠ (f_1 f_2)/Z in general.
+  - Verified by workflow wf_7799dd8d-de8: no math errors, about ten unstated conclusions fixed. 29 pages, no overflow; pp. 6 and 18 are bare. Notes on pp. 16 and 24 use \marginnote[-k\baselineskip].
+  - `.gitignore` added (.DS_Store, aux/), and the claude/*/aux folders untracked. original/aux and the root .DS_Store are still tracked (offered to the user). Nothing committed.
+  - Editor hazard: the user's VS Code buffer was unsaved, and "Overwrite" on the save conflict wrote it over the file. It was restored from scratchpad/r6/work.tex. Also, LaTeX Workshop rebuilds into aux/ on every change, so build in the scratchpad (r6/b6.sh) and only rebuild aux/ afterwards.
+- Seventh round (2026-12-07), details in v5/README.md under "Seventh round":
+  - RUNNING examples: header "\emph{RUNNING example.}" for examples used later (p1 f_a, p8 f'_a, p11 e_a, p20 s/e_bc); later notes say "the running example f_a" (lower case, no re-definition). §7 example demoted to "Example.".
+  - All 39 notes rewritten tersely (workflow wf_e1d693cc-8f9: 4 rewriters + 4 adversarial reviewers; prose about 1700 → 1140 words). Figure code untouched (placeholder substitution, scratchpad r7/merge.py).
+  - Set lemma (b) restated to its use (top S-orbits = #_S of the top supp(X)-orbits; proof via orbit lemma (a)); Claim 17 and the Morley paragraph adapted; independently checked, correct.
+  - 29 pages, no overflow; pp. 6, 18 bare; offsets on pp. 7, 16, 24. Nothing committed.
+  - Follow-up: running-example maps renamed f_a → \del_a, f'_a → \del'_a, g_a → \const_a, and the §5 low map → \const_\bot (macros via \operatorname so "a \del_a" is spaced). User: specific examples may break the letter convention.
+- Eighth round (2026-12-07), details in v5/README.md under "Eighth round":
+  - The user's nine items. Notes on pp. 1–10 trimmed:
+    - lists in notes via a new `mitems` environment (enumitem);
+    - const_a : X → X fixing ⊥;
+    - the p8 header "look for traps in ⟨Σ⟩, not just in Σ";
+    - the Lemma 5 note is now two sketches (trap and leak), no text;
+    - the base-case note cut to its core idea.
+  - §8 became Appendix A (\appendix; labels and numbers unchanged).
+    - The proof was restructured: a plan paragraph; lists in order of arrival; types; Claim 33 (Shift: one τ maps runs and lists); persistent and transient atoms; the witness via τ and τ′.
+    - New or redone notes: blocks, Shift ladder, timeline, the "C is needed" example on A ⊔ Ā, and the two-comparison diagram.
+  - Verified by workflow wf_2ed6d6e7-d1d (5 checkers plus verifiers; scratchpad/r8/verify.json).
+    - No math errors in the argument.
+    - The first "C is needed" example was false (f f was already a trap) and was replaced (b̄ ↦ ā).
+    - The first-reader gaps were filled.
+  - A^(k) is now undefined (the p2 note lost its definition). The user decided to keep it that way: it is standard for the audience, like binom(A, k), and the p2 picture is a reminder.
+  - Layout: 31 pages, no overflow, pp. 6, 18 and 31 bare. A new ink-based overflow check (scratchpad/r8/inkcheck.py) found that round 7's p9 figure overflowed; it is now fixed.
+  - Follow-up: Appendix A on a new page, headed "Appendix A"; the date line is now a timestamp to the minute ("7 December 2026, 14:42"), not "version 5". Update it by hand at each version. 32 pages; blocks note raised 3 lines. Committed on branch claude/mt26-rewrite at the user's request, including the aux untracking and .gitignore.
