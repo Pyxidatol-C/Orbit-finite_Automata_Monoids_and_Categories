@@ -123,9 +123,11 @@ The subcategory $\gen{\Sigma}$ consists of the morphisms
     X_1 \xrightarrow{\id_{X_1}} X_1, \qquad X_1 \xrightarrow{f_1 f_2 \cdots f_n} X_{n+1}, \qquad X_{n+1} \xrightarrow{\id_{X_{n+1}}} X_{n+1}
 \]
 for $(X_1 \xrightarrow{f_1} X_2), (X_2 \xrightarrow{f_2} X_3), \dots, (X_n \xrightarrow{f_n} X_{n+1}) \in \Sigma$;
-note there are only orbit-finitely many objects, so their supports are bounded.
-In particular, when we bound the supports of morphisms, it makes no difference whether we also include the supports of their codomains.
-If $\Sigma = \varnothing$, then $\gen{\Sigma} = \varnothing$.
+if $\Sigma = \varnothing$, then $\gen{\Sigma} = \varnothing$.
+Note there are only orbit-finitely many objects
+-- and if there is only one object, we speak of an orbit-finitely generated monoid.
+The question is: (when) are there orbit-finitely many morphisms?
+
 %==========================================================================
 \section{Preliminaries}\label{sec:prelim}
 
@@ -154,7 +156,7 @@ $\Orbit_S(x)$ shrinks as $S$ grows:
   \item $\Orbit_{\{a\}}(x) = \{(a, c) : c \neq a\}$ (solid);
   \item $\Orbit_{\{a, b\}}(x) = \{x\}$ (red).
 \end{mitems}
-Other $\{a\}$-orbits: $\{(c, a) : c \neq a\}$ (dashed), and the pairs avoiding $a$.\par\smallskip
+Other $\{a\}$-orbits: $\{(c, a) : c \neq a\}$ (dashed), and all the pairs avoiding $a$.\par\smallskip
 \begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
   \fill[sketchfill] (0,0) rectangle (3.6,3.6);
   \draw[gray] (0,0) rectangle (3.6,3.6);
@@ -170,25 +172,25 @@ Other $\{a\}$-orbits: $\{(c, a) : c \neq a\}$ (dashed), and the pairs avoiding $
   \node[left] at (0,1.1) {$a$};
   \node[left] at (0,2.4) {$b$};
 \end{tikzpicture}\par\smallskip
-$\Orbit_S(x) \subseteq Y \ni x$ if $S$ supports $Y$; not in general: $x \in \{x\}$, but $\Orbit_\varnothing(x) = \A^{(2)}$.
+$\Orbit_S(x) \subseteq Y \ni x$ if $S$ supports $Y$, but not in general: $x \in \{x\}$, but $\Orbit_\varnothing(x) = \A^{(2)}$.
 It stays in the equivariant monster set.}%
 We use freely the standard facts:
 \begin{itemize}
     \item $x^\pi = x^\sigma$ whenever $\pi$ and $\sigma$ agree on $\supp(x)$.
     \item $\supp(x^\pi) = \supp(x)^\pi$.
     \item Every injection from a finite set of atoms into $\A$ extends to a permutation of $\A$.
-    So, as $\A$ is infinite, for finite $S$ and $T$, every finite set of atoms outside $S$ can be mapped by some $\pi \in \Aut_S(\A)$ outside $T$.
+    So, as $\A$ is infinite, for finite $S$ and $T$, every finite set of atoms outside $S$ can be mapped by some $\pi \in \Aut_S(\A)$ outside $T$ whilst fixing $S$.
     \item If $f$ is a finitely supported function, then $\supp(x) \cup \supp(f) \supseteq \supp(xf)$ for every $x$ in its domain.
-    \item If $X$ is finite, then $\bigcup_{x \in X} \supp(x) = \supp(X)$ -- this applies to finite tuples as well as sets.
+    \item If $X$ is finite, then $\bigcup_{x \in X} \supp(x) = \supp(X)$ -- similarly $\supp(x) \cup \supp(x') = \supp((x, x'))$.
     \item If $X$ is non-empty, then $\bigcap_{x \in X} \supp(x) \subseteq \supp(X)$.
     \item A finitely supported set is orbit-finite iff it is a finite union of $S$-orbits, for some (equivalently, every) finite $S$ that supports it.
     \item Orbit-finite sets are preserved under (finite) Cartesian products, (finite) disjoint sums, and finitely supported subsets.
 \end{itemize}
 We will often use the following observation:
-two functions $f$ and $g$ that are both supported by $S$, and agree at a point $x$, agree on all of $\Orbit_S(x)$,
+two $S$-supported functions $f$ and $g$ that agree at a point $x$ agree on all of $\Orbit_S(x)$,
 as $x^\pi f = (xf)^\pi = (xg)^\pi = x^\pi g$ for $\pi \in \Aut_S(\A)$.
 
-These facts reduce the orbit-finiteness of $\gen{\Sigma}$ to a bound on supports.
+These facts reduce the orbit-finiteness of $\gen{\Sigma}$ to a bound on supports:
 \begin{lemma}\label{lem:of-iff-bdd-supp}
     $\gen{\Sigma}$ has orbit-finitely many morphisms
     iff \[
@@ -232,7 +234,7 @@ So $\dim(X) = 2$, and
   \node[left] at (0.7,1.5) {$b$};
   \node[below] at (1.3,-0.05) {$\A^{(2)}$};
 \end{tikzpicture}\par\smallskip
-Beware of the trivial case: for a finite $X \neq \varnothing$, $\dim(X) = 0$, as $\supp(X) = \bigcup_{x \in X} \supp(x)$; so $\Gen{\varnothing} X = X$.}%
+Beware that for a finite $X$, $\dim(X) \leq 0$ and $\Gen{T} X = X$ for any finite $T \subseteq \A$.}%
 $X$ be an orbit-finite finitely supported set.
     For $x \in X$ we write $\supp_X(x) = \supp_{\supp(X)}(x) = \supp(x) \setminus \supp(X)$.
     The size of $\supp_X(x)$ is constant on each $\supp(X)$-orbit, so it is bounded on $X$; the \emph{dimension} of $X$ is
@@ -256,7 +258,7 @@ Like everything defined from supports, $\Gen{T}$ is equivariant: $(\Gen{T} X)^\p
 Now we specialise to a single orbit.
 Every point $x^\pi$ of $\Orbit_S(x)$, with $\pi \in \Aut_S(\A)$, has the same atoms as $x$ in $S$ and as many atoms as $x$ outside $S$: 
 we have $\supp(x^\pi) = \supp(x)^\pi$, where $\pi$ fixes $S$ pointwise and is injective.
-The orbit is supported by $S$, and its support contains the atoms that all its points share; so:
+The set $\Orbit_S(x)$ is fixed by $\Aut_S(\A)$, i.e.~supported by $S$, and its support contains the atoms that all its points share; so:
 \begin{plainlemma}
     Let $x$ be finitely supported and let $S \subseteq \A$ be finite.
     Then $S \supseteq \supp(\Orbit_S(x)) \supseteq \supp(x) \cap S$.
@@ -282,7 +284,7 @@ The solid line $\Orbit_S(x)$ splits into two $\{a, b\}$-orbits:
   \item the rest, $\Gen{T} \Orbit_S(x)$, of dimension~$1$.
 \end{mitems}
 So $x \notin \Gen{T} \Orbit_S(x)$.
-And $\Gen{T} \Orbit_\varnothing(x)$ is the shaded area minus the dotted lines.\par\smallskip
+And $\Gen{T} \Orbit_\varnothing(x)$ is the shaded area minus the dotted lines, this time containing $x$.\par\smallskip
 \begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\footnotesize]
   \fill[sketchfill] (0,0) rectangle (3.6,3.6);
   \draw[white, line width=2.5pt] (2.4,0) -- (2.4,3.6);
@@ -301,10 +303,10 @@ And $\Gen{T} \Orbit_\varnothing(x)$ is the shaded area minus the dotted lines.\p
   \node[left] at (0,1.1) {$a$};
   \node[left] at (0,2.4) {$b$};
 \end{tikzpicture}\par\smallskip
-In the proof, $\supp_S(x) = \{b\}$, and $\tau$ maps it into $T$
+In the proof, $\supp_S(x) = \{b\}$, and $\tau$ maps it into $T$ ...
 \begin{mitems}
   \item as $\id_\A$ does iff $b^\tau = b$ (red point);
-  \item as a $\pi$ with $b^\pi \neq b$ does iff $b^\tau \neq b$ (the rest).
+  \item as $(b \; b') \neq \id_\A$ does iff $b^\tau \neq b$ (the rest).
 \end{mitems}}%
 $x$ be finitely supported and let $S, T \subseteq \A$ be finite.
     \begin{enumerate}[(a)]
@@ -316,20 +318,22 @@ $x$ be finitely supported and let $S, T \subseteq \A$ be finite.
 \begin{proof}
     (a) Given $\pi \in \Aut_S(\A)$, it is easy to check that $\Orbit_{S \cup T}(x^\pi)$ consists of the $x^\tau$ with $\tau \in \Aut_S(\A)$ such that $\pi$ and $\tau$ map the same subset of $\supp_S(x)$ into $T$, in the same way;
     and that $\dim(\Orbit_{S \cup T}(x^\pi)) = \sizeOf{\supp_{S \cup T}(x^\pi)}$.
-    So a $\pi \in \Aut_S(\A)$ which moves $\supp_S(x)$ outside $T$ (which of course exists) maximises this dimension, and only such $\pi$ do, as $\supp_{S \cup T}(x^\pi) = \supp_S(x^\pi) \setminus T$;
-    and this $\Orbit_{S \cup T}(x^\pi)$ of dimension $\sizeOf{\supp_S(x^\pi)} = \sizeOf{\supp_S(x)} = \dim(\Orbit_S(x))$ is precisely $\Gen{T} \Orbit_S(x)$.
+    So a $\pi \in \Aut_S(\A)$ which moves $\supp_S(x)$ outside $T$ (which of course exists) maximises this dimension, and only such $\pi$ do, as $\supp_{S \cup T}(x^\pi) = \supp_S(x)^\pi \setminus T$;
+    and this $\Orbit_{S \cup T}(x^\pi)$ of dimension $\sizeOf{\supp_S(x)^\pi} = \sizeOf{\supp_S(x)} = \dim(\Orbit_S(x))$ is precisely $\Gen{T} \Orbit_S(x)$.
 
 
     (b) First, we have $\Orbit_{S'}(x) \subseteq \Orbit_S(x)$ as $\Aut_{S'}(\A) \subseteq \Aut_S(\A)$.
     For the second claim, let $x^\sigma \in \Gen{T} \Orbit_{S'}(x)$, where $\sigma \in \Aut_{S'}(\A)$.
-\marginnote{$\Gen{T}$ need not preserve $\Orbit_{S'}(x) \subseteq \Orbit_S(x)$.
-For $x = (a, b)$, $S = \{a\}$, $S' = T = \{a, b\}$: $\Gen{T} \Orbit_{S'}(x) = \Gen{T} \{x\} = \{x\}$, as $\dim(\{x\}) = 0$; but $x \notin \Gen{T} \Orbit_S(x)$, as $\supp_S(x) \cap T = \{b\}$.
-Here $b \in \supp(x) \cap (S' \setminus S) \cap T$.}%
-    Then $x^\sigma \in \Orbit_{S'}(x) \subseteq \Orbit_S(x)$, and $\supp_S(x^\sigma)$ is the union of $\supp_{S'}(x^\sigma)$ and $\supp(x^\sigma) \cap (S' \setminus S) = \supp(x) \cap (S' \setminus S)$, both of which avoid $T$; so $x^\sigma \in \Gen{T} \Orbit_S(x)$.
+\marginnote{With $x, S, T$ from above, we have: \begin{mitems}
+    \item $\{a, b\} \supseteq S$;
+    \item $\Orbit_{\{a,b\}}(x) \subseteq \Orbit_S(x)$;
+    \item but $\Gen{T} \Orbit_{\{a,b\}}(x) \not\subseteq \Gen{T}\Orbit_S(x)$.
+\end{mitems} Indeed, $b \in \supp(x) \cap (\{a,b\} \setminus S) \cap T$.}%
+    Then $x^\sigma \in \Orbit_{S'}(x) \subseteq \Orbit_S(x)$, and $\supp_S(x^\sigma)$ is the union of $\supp_{S'}(x^\sigma)$ and $\supp(x^\sigma) \cap (S' \setminus S) = \supp(x) \cap (S' \setminus S)$, both of which avoid $T$ by assumption; so $x^\sigma \in \Gen{T} \Orbit_S(x)$.
     Therefore, by~(a), $\Gen{T} \Orbit_{S'}(x) = \Orbit_{S' \cup T}(x^\sigma) \subseteq \Orbit_{S \cup T}(x^\sigma) = \Gen{T} \Orbit_S(x)$.
 \end{proof}
 
-For a general set, the generic points are assembled from those of its orbits.
+For a general set, the generic points are assembled from those of its orbits:
 \begin{plainlemma}[Generic points of a set]
     Let $X$ be orbit-finite and finitely supported, and write
     \begin{align*}
@@ -338,17 +342,19 @@ For a general set, the generic points are assembled from those of its orbits.
     \end{align*}
     as the disjoint union of its $\supp(X)$-orbits, where the first $k$ are precisely those of dimension $\dim(X)$
     -- so their union consists of precisely those $x \in X$ with $\sizeOf{\supp_X(x)} = \dim(X)$.
+    
+    Then, for every finite $T \subseteq \A$:
     \begin{enumerate}[(a)]
-        \item For every finite $T$,
-        \[
-            \Gen{T} X = \Gen{T} \Orbit_{\supp(X)}(x_1) \sqcup \cdots \sqcup \Gen{T} \Orbit_{\supp(X)}(x_k).
-        \]
-        \item Let $S \supseteq \supp(X)$ be finite.
+        \item
+        \(
+            \Gen{T} X = \Gen{T} \Orbit_{\supp(X)}(x_1) \sqcup \cdots \sqcup \Gen{T} \Orbit_{\supp(X)}(x_k);
+        \)
+        \item the $(T \cup \supp(X))$-orbits of $X$ of dimension $\dim(X)$ are
 \marginnote{\emph{Example.}
-$X = \{a, b\} \times (\A \setminus \{a, b, c\}) \subseteq \A^2$ has $\supp(X) = \{a, b, c\}$; its $\supp(X)$-orbits are the two lines, of dimension $1 = \dim(X)$.
+$X = \{a, b\} \times (\A \setminus \{a, b, c\}) \subseteq \A^2$ has $\supp(X) = \{a, b, c\}$; its $\supp(X)$-orbits are the \textbf{two} lines, of dimension $1 = \dim(X)$.
 
-For $S = \{a, b, c, d\}$, each line splits into two $S$-orbits: a red point, $(a, d)$ or $(b, d)$, of dimension~$0$; and $\Gen{S}$ of the line, of dimension~$1$.
-So $X$ still has two $S$-orbits of top dimension, as in~(b).\par\smallskip
+For $T = \{d\}$, each line splits into two $(T \cup \supp(X))$-orbits: a red point, $(a, d)$ or $(b, d)$, of dimension~$0$; and $\Gen{T}$ of the line, of dimension~$1$.
+So $X$ still has \textbf{two} $(T \cup \supp(X))$--orbits of top dimension.\par\smallskip
 \begin{tikzpicture}[x=0.7cm,y=0.7cm,font=\footnotesize]
   \draw[gray] (0,0) rectangle (3.6,3.6);
   \foreach \x in {0.7,1.4} {
@@ -360,21 +366,19 @@ So $X$ still has two $S$-orbits of top dimension, as in~(b).\par\smallskip
   \node[below] at (1.4,0) {$b$};
   \foreach \y/\l in {0.7/a,1.4/b,2.1/c,2.9/d} \node[left] at (0,\y) {$\l$};
 \end{tikzpicture}}%
-        Then the $S$-orbits of $X$ of dimension $\dim(X)$ are
         \[
-            \Gen{S} \Orbit_{\supp(X)}(x_1), \ \dots, \ \Gen{S} \Orbit_{\supp(X)}(x_k),
+            \Gen{T} \Orbit_{\supp(X)}(x_i) = \Gen{T \cup \supp(X)} \Orbit_{\supp(X)}(x_i) \quad \text{for $1 \leq i \leq k$};
         \]
-        whose union is $\Gen{S} X$; all other $S$-orbits of $X$ have smaller dimension.
+        all other $(T \cup \supp(X))$-orbits of $X$ have smaller dimension.
     \end{enumerate}
 \end{plainlemma}
 \begin{proof}
     (a) Each $x \in X$ lies in exactly one $\Orbit_{\supp(X)}(x_i)$, which has dimension $\sizeOf{\supp_X(x)}$.
     So $x \in \Gen{T} X$ iff $i \leq k$ and $\supp_X(x)$ avoids $T$, that is, iff $i \leq k$ and $x \in \Gen{T} \Orbit_{\supp(X)}(x_i)$.
 
-    (b) As $S \supseteq \supp(X)$, each $\Orbit_{\supp(X)}(x_i)$ is a union of $S$-orbits.
-    By the previous lemma~(a), with $\supp(X)$ and $S$ in place of $S$ and $T$ (so that $\supp(X) \cup S = S$), exactly one of them has the maximal dimension $\dim(\Orbit_{\supp(X)}(x_i))$, namely $\Gen{S} \Orbit_{\supp(X)}(x_i)$; the others have smaller dimension.
-    As $\dim(\Orbit_{\supp(X)}(x_i))$ is $\dim(X)$ for $i \leq k$, and smaller for $i > k$, the $S$-orbits of $X$ of dimension $\dim(X)$ are the $\Gen{S} \Orbit_{\supp(X)}(x_i)$ with $i \leq k$, and all others have smaller dimension.
-    By~(a), their union is $\Gen{S} X$.
+    (b) Each $\Orbit_{\supp(X)}(x_i)$ is a union of $(T \cup \supp(X))$-orbits.
+    We saw that exactly one of these $(T \cup \supp(X))$-orbits has the maximal dimension $\dim(\Orbit_{\supp(X)}(x_i))$, namely $\Gen{T} \Orbit_{\supp(X)}(x_i)$; the others have smaller dimension.
+    As $\dim(\Orbit_{\supp(X)}(x_i))$ is $\dim(X)$ for $i \leq k$, and smaller for $i > k$, the $(T \cup \supp(X))$-orbits of $X$ of dimension $\dim(X)$ are precisely the $\Gen{S} \Orbit_{\supp(X)}(x_i)$ with $i \leq k$.
 \end{proof}
 
 \subsection{Morley measure}
@@ -396,17 +400,19 @@ So $\mu(X)$ can be computed from the $S$-orbits of $X$, which makes the followin
         Then $f$ maps each $S$-orbit $\Orbit_S(x)$ of $X$ onto the $S$-orbit $\Orbit_S(xf)$, and $\supp_S(x) \supseteq \supp_S(xf)$, so $\dim(\Orbit_S(xf)) \leq \dim(\Orbit_S(x))$.
         Hence $\mu(Xf) \leq \mu(X)$.
 
-        If $f$ is injective, then $\supp_S(x f) = \supp_S(x)$, as the inverse $Xf \to X$ is also supported by $S$; so no dimension drops.
-        Nor are any orbits merged: $f$ maps distinct $S$-orbits of $X$ onto disjoint $S$-orbits of $Xf$.
-        So then $\mu(Xf) = \mu(X)$.
+        If $f$ is injective, then $\supp_S(x f) = \supp_S(x)$ -- so no dimension drops.
+        Nor are any orbits merged, so $\mu(Xf) = \mu(X)$.
     \end{enumerate}
 \end{plainlemma}
 
 \subsection{Generic fixing}
 Let $X \xrightarrow{f} X$ be an endomorphism, $x \in X$, and $S \supseteq \supp(X)$ finite, so that $\Orbit_S(x) \subseteq X$.
-We say that $f$ \emph{generically fixes} $\Orbit_S(x)$ if $f$ is the identity on $\Gen{\supp(f)} \Orbit_S(x)$:
-it fixes those points of $\Orbit_S(x)$ whose atoms outside $S$ it cannot see.
-This depends only on the orbit $\Orbit_S(x)$, not on its representative $x$.
+\begin{definition}
+    We say that $f$ \emph{generically fixes} $\Orbit_S(x)$ if $f$ is the identity on $\Gen{\supp(f)} \Orbit_S(x)$.
+\end{definition}
+The intuition is that $f$ fixes those points of $\Orbit_S(x)$ whose atoms outside $S$ it cannot see.
+But in fact the definition depends only on the single-orbit subset $\Orbit_S(x) \subseteq X$, and not on $x$ or $S$.
+
 
 \begin{fixlemma}\phantomsection\label{lem:fixing}
     Let $X \xrightarrow{f} X$, $x$ and $S$ be as above.
@@ -418,7 +424,7 @@ This depends only on the orbit $\Orbit_S(x)$, not on its representative $x$.
             \item $f$ fixes all points of $\Gen{T} \Orbit_S(x)$ for all $T \supseteq \supp(f)$;
             \item $f$ generically fixes $\Orbit_S(x)$.
         \end{itemize}
-        \item If $f$ generically fixes $\Orbit_S(x)$, then $f^\pi$ generically fixes $\Orbit_{S^\pi}(x^\pi)$, for every $\pi \in \Aut(\A)$.
+        \item If $f$ generically fixes $\Orbit_S(x)$, then $f^\pi$ generically fixes $(\Orbit_S(x))^\pi = \Orbit_{S^\pi}(x^\pi)$, for every $\pi \in \Aut(\A)$.
         \item If endomorphisms $f_1, \dots, f_n$ of $X$ all generically fix $\Orbit_S(x)$, then so does $f_1 \cdots f_n$.
         \item If $f$ generically fixes $\Orbit_S(x)$, and $S' \supseteq S$ is finite with $(S' \setminus S) \cap \supp(x) = \varnothing$, then $f$ also generically fixes the smaller orbit $\Orbit_{S'}(x)$.
     \end{enumerate}
@@ -426,10 +432,11 @@ This depends only on the orbit $\Orbit_S(x)$, not on its representative $x$.
 \begin{proof}
     (a) The set \marginnote{\emph{Examples.}
 The running example $\del_a$ generically fixes $\Orbit_\varnothing(a) = \A$, as it fixes $\Gen{\{a\}} \A = \A \setminus \{a\}$; but not $\Orbit_{\{a\}}(a) = \{a\}$.
-So the \FixL~(d) needs $(S' \setminus S) \cap \supp(x) = \varnothing$.
+So the conidition in \FixL~(d) is necessary.
 
-On $\A \sqcup \{\bot\}$, let $h_a$ send $\A \setminus \{a\}$ to $\bot$, fixing $a$ and $\bot$.
-It generically fixes $\Orbit_{\{a\}}(a) = \{a\}$, but not $\Orbit_\varnothing(a) = \A$.\par\smallskip
+Beware that if $f$ generically fixes $\Orbit_S(x)$ and $S \supseteq S_0 \supseteq \supp(X)$, it need not generically fix the larger $\Orbit_{S_0}(x)$ either:
+consider the endomorphism $h_a$ on $X = \A \sqcup \{\bot\}$ with $\A \setminus \{a\} \to \{\bot\}$ fixing $a$ and $\bot$;
+it generically fixes $\Orbit_{\{a\}}(a) = \{a\}$, but not the larger $\Orbit_\varnothing(a) = \A$.\par\smallskip
 \begin{tikzpicture}[font=\footnotesize, >=stealth]
   \draw[thick] (0,0) -- (1.9,0);
   \fill (0.8,0) circle (1.5pt) node[above] {$a$};
@@ -450,12 +457,12 @@ $\Gen{\supp(f)} \Orbit_S(x)$ is a single $(S \cup \supp(f))$-orbit, and it conta
     The functions $f$ and $\id_X$ are both supported by $S \cup \supp(f)$; if they agree at one point of this orbit, they agree on all of it.
     So if $f$ fixes a point of some $\Gen{T} \Orbit_S(x)$ with $T \supseteq \supp(f)$, it is the identity on $\Gen{\supp(f)} \Orbit_S(x)$, hence on every such $\Gen{T} \Orbit_S(x)$; as these sets are nonempty, the four conditions are equivalent.
 
-    (b) holds by equivariance, as $\supp(f^\pi) = \supp(f)^\pi$.
+    (b) is immediate.
 
     (c) The set $T = \supp(f_1) \cup \cdots \cup \supp(f_n)$ contains $\supp(f_1 \cdots f_n)$.
     By~(a), every $f_j$ fixes all points of $\Gen{T} \Orbit_S(x)$, hence so does $f_1 \cdots f_n$; by~(a) again, $f_1 \cdots f_n$ generically fixes $\Orbit_S(x)$.
 
-    (d) We have $\Gen{\supp(f)} \Orbit_{S'}(x) \subseteq \Gen{\supp(f)} \Orbit_S(x)$, as $S' \setminus S$ avoids $\supp(x)$; and $f$ is the identity on the latter, hence on the former: $f$ generically fixes $\Orbit_{S'}(x)$.
+    (d) We have $\Gen{\supp(f)} \Orbit_{S'}(x) \subseteq \Gen{\supp(f)} \Orbit_S(x)$, as $S' \setminus S$ avoids $\supp(x)$; and $f$ is the identity on the latter, hence on the former.
 \end{proof}
 
 
