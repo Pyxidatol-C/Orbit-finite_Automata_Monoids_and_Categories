@@ -318,3 +318,19 @@
   - A^(k) is now undefined (the p2 note lost its definition). The user decided to keep it that way: it is standard for the audience, like binom(A, k), and the p2 picture is a reminder.
   - Layout: 31 pages, no overflow, pp. 6, 18 and 31 bare. A new ink-based overflow check (scratchpad/r8/inkcheck.py) found that round 7's p9 figure overflowed; it is now fixed.
   - Follow-up: Appendix A on a new page, headed "Appendix A"; the date line is now a timestamp to the minute ("7 December 2026, 14:42"), not "version 5". Update it by hand at each version. 32 pages; blocks note raised 3 lines. Committed on branch claude/mt26-rewrite at the user's request, including the aux untracking and .gitignore.
+- Ninth round (2026-12-08), details in v5/README.md under "Ninth round":
+  - The user edited v5 themselves and committed (246c1d3 "human returns"): generic fixing is now a numbered Definition 4 (every number from 4 on went up by one; labels unchanged), set lemma (b) restated for (T ∪ supp X)-orbits, notes on pp. 2–4 and the h_a note changed, intro remark on codomain supports dropped.
+  - Checked by workflow wf_359b5f12-94f (4 checkers, 2 refuters per finding): no math errors; fixed the user's slips (false "this time containing x", undefined b′, stale #_S, missing reason for #_T = #_{T ∪ supp X}, typos). "whilst fixing S" left as deliberate.
+  - New margin sanity check (p. 6; first headed "Proof:"): generic fixing depends only on the set Orbit_S(x).
+  - Layout: notes moved on pp. 8, 9, 27, 29; 32 pages, no overflow; pp. 18 and 32 bare.
+  - Source layout, at the user's request: one sentence per line, prose lines ≤ about 110 chars. Tools kept in claude/memory/tools/: linebreak.py (whitespace-only; asserts it), layoutcheck.py (margin text and ink overflow per page), pdfsame.sh (page-by-page render comparison). Run linebreak.py after every edit round, and check pdfsame.sh against the build before it.
+  - Date line updated to "8 December 2026, 00:40". Nothing committed.
+- Tenth round (2026-12-08), details in v5/README.md under "Tenth round":
+  - Review wf_ec844f76-f80 (60 findings, two verifier votes each): no false statements, 2 gaps (Lemma 22: ⟨Σ⟩_{≤k} equivariant; §7: μ(Γ′) over all objects), slips, simplifications. The user decided each one.
+  - User decisions: §4 says "Recall from Tzevelekos" (citation later); Lemma 6 legend short ("don't overexplain"); top/low legend dropped; Claim 15 ((‡) closed under composition) dropped, Def 15 asks (‡) of every morphism; Fixing Lemma (b) moved out of the lemma as a sentence (π ∈ Aut_S(A), "by equivariance"); P for persistent atoms is fine.
+  - Also applied: Lemma 9 trimmed to what is used; Claim 12 merged; measure lemma (a) gone; §6–§7 chain once, Claim 27 via Lemma 1; Appendix A restructured: (S ∪ P)-orbit types, no lists; naming line a⃗, b⃗, t⃗.
+  - Drafted per section on copies (wf_45a6ac8a-070; scratchpad/r11/drafts, merge.py), checked by wf_ef53ef38-791 (16 checkers; no errors).
+  - Numbering: every number from 15 on is one lower than in round 9 (Thm 16 generically trivial, Lemma 22 Factorisation, Thm 23, Lemma 24 Naming, Thm 25, Thm 28 all generators, Remark 29, Thm 30, Lemma 31, Claims 32–35).
+  - Layout: 30 pages, no overflow, no bare page.
+  - Date line updated to "8 December 2026, 05:30". Nothing committed.
+- Preamble (user's request, 2026-12-08): yjj-misc26.sty inlined, only what MT26 uses (README "Preamble" section). PDF pixel-identical; positioning library is needed (3 sketches shift without it). Stale aux/MT26.aux (biblatex) deleted. Then v5/yjj-misc26.sty deleted (build without it pixel-identical) and rounds 9–10 + preamble committed at the user's request.
