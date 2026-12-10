@@ -1,6 +1,6 @@
 # MT26, version 5
 
-`MT26.tex` continues the clean rewrite of v4. v4 is kept in `../v4/`, and its README records the earlier decisions, reviews and history; that README uses v4 numbering. v5 makes the changes the user listed on 2026-12-05, a second round of changes from a later list the same day, a third round (2026-12-06), which restructures §4, a fourth round (theorem/lemma/claim classification) and a fifth (renaming, Claim 35, A∖{a} examples), both the same day, a sixth (the user's nine items, the same day), a seventh (terse margin notes, RUNNING examples, set lemma (b), 2026-12-07), an eighth (the user's nine items, the same day: §8 became Appendix A), a ninth (a check of the user's own edits, a margin proof, one sentence per source line, 2026-12-08), and a tenth (a review of the whole file, with the user's decisions on each proposal, the same day). All are described below, with the outcomes of independent checks. Rounds before the eighth call Appendix A "§8". The ninth round added a numbered Definition 4, so every number from 4 on is one higher than in the rounds before it. The tenth round deleted Claim 15, so every number from 15 on is one lower again. The Structure and page tables below use the tenth-round numbers.
+`MT26.tex` continues the clean rewrite of v4. v4 is kept in `../v4/`, and its README records the earlier decisions, reviews and history; that README uses v4 numbering. v5 makes the changes the user listed on 2026-12-05, a second round of changes from a later list the same day, a third round (2026-12-06), which restructures §4, a fourth round (theorem/lemma/claim classification) and a fifth (renaming, Claim 35, A∖{a} examples), both the same day, a sixth (the user's nine items, the same day), a seventh (terse margin notes, RUNNING examples, set lemma (b), 2026-12-07), an eighth (the user's nine items, the same day: §8 became Appendix A), a ninth (a check of the user's own edits, a margin proof, one sentence per source line, 2026-12-08), a tenth (a review of the whole file, with the user's decisions on each proposal, the same day), an eleventh (the user's seven items, the same day: a new running example for §4, the Transfer Lemma cube, Appendix A removed), a twelfth (the rotation proof of Claim 12 and the user's five items, 2026-12-09: Fixing Lemma (a), (c), (d), Transfer Lemma triangles, one running example from §3 to §7), a thirteenth (the user's five items, the same day: the cube back with its red path, the reverse plan only in the margin with a constant low generator, new sketches for Claims 11 and 12 and Fixing Lemma (d), and (d) restated), a fourteenth (the same day: a cylinder under the (d) zigzag, a π/T Venn diagram on p. 15, and an investigation of other running examples), a fifteenth (2026-12-10: the p. 11 arrow, the p. 14 cuts, c⃗ for t⃗), a sixteenth (the same day: the finite sets of atoms renamed A, B, C) and a seventeenth (the same day: slanted inequalities, a review of the whole file). All are described below, with the outcomes of independent checks. Rounds before the eighth call Appendix A "§8". The ninth round added a numbered Definition 4, so every number from 4 on is one higher than in the rounds before it. The tenth round deleted Claim 15, so every number from 15 on is one lower again. The eleventh round removed Appendix A (Theorem 30 to Claim 35) and changed no other number. The Structure and page tables below use these numbers. Rounds before the sixteenth write S, T for the finite sets of atoms now called A, B.
 
 To build, run this twice from this folder (three times after the numbering changes):
 
@@ -8,7 +8,7 @@ To build, run this twice from this folder (three times after the numbering chang
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=aux MT26.tex
 ```
 
-The output is `aux/MT26.pdf`, 30 pages, with no overfull boxes. The class is still tufte-handout. No local style file is needed: the preamble inlines the parts of `yjj-misc26.sty` the file uses (see "Preamble" below). Examples and sketches sit in unnumbered margin notes (`\marginnote`).
+The output is `aux/MT26.pdf`, 26 pages, with no overfull boxes. The class is still tufte-handout. No local style file is needed: the preamble inlines the parts of `yjj-misc26.sty` the file uses (see "Preamble" below). Examples and sketches sit in unnumbered margin notes (`\marginnote`).
 
 ## Terminology (new in v5)
 
@@ -23,14 +23,14 @@ The output is `aux/MT26.pdf`, 30 pages, with no overfull boxes. The class is sti
 | § | Content |
 |---|---------|
 | intro | The category ⟨Σ⟩. |
-| 1 Preliminaries | 1.1 Orbits: Orbit_S(x), supp_S(x), the standard facts, the agreement principle, and Lemma 1 (orbit-finite iff bounded supports; moved here from the intro in the sixth round, as its proof uses these facts). A margin sentence notes that Orbit_S(x) need not lie in a set containing x, which is why there is a monster set. 1.2 Dimension and generic points: Def 2, and unnumbered lemmas on the support and dimension of an orbit, on the generic points of an orbit, and on the generic points of a set. 1.3 Morley measure: Def 3, and an unnumbered lemma whose part (b) covers injections (its old part (a), μ(#_T X) = μ(X), went in the tenth round). 1.4 Generic fixing: Definition 4 (generic fixing; it depends only on the set Orbit_S(x), with a one-line sanity check in the margin); one sentence on equivariance (for π ∈ Aut_S(A), f^π generically fixes Orbit_S(x); cited as "by equivariance"); the Fixing Lemma, parts (a)–(c) ((a) four equivalent forms of generic fixing, (b) composites, (c) larger S). |
-| 2 Traps and leaks | Def 5 (trap), leaks (unnumbered), the Transfer Lemma (along a tagging y ↦ ⌜y⌝ of a subset Y ⊆ X into X′), Lemma 6 (a trap or a leak implies orbit-infinite). |
-| 3 The induction | trapless and leakless; Theorem 7 (trapless and leakless implies orbit-finite), introduced as the converse of Lemma 6; μ(Σ), the base case, and the inductive hypothesis (Theorem 7, standing until the end of §7). |
-| 4 Generators acting trivially on generic points | Opens with strong sets (no intro paragraph); two sentences on the permutations with X^π = Y; Def 8 (renaming x^{X→Y}); Lemma 9 (Renaming: (a) supp_Y(x^{X→Y}) = supp_X(x), so renaming preserves each #_T; (b) x^{X→X} = x and composition; (c) its support); acting canonically, (†). 4.1 Quotient: standing assumption that every morphism of ⟨Δ⟩ acts canonically; tags ⌜x⌝^X_Z; X/Z, f/Z, Δ′; Claims 10–12; Lemma 13 (⟨Δ⟩ orbit-finite, by the inductive hypothesis). 4.2 Generically trivial generators: the weaker (‡); Lemma 14 ((‡) for all of ⟨Δ⟩ gives (†) for all, if trapless and leakless); Def 15 (generically trivial: every morphism of ⟨Δ⟩ satisfies (‡)); Theorem 16 (generically trivial and trapless and leakless implies orbit-finite). |
+| 1 Preliminaries | 1.1 Orbits: Orbit_S(x), supp_S(x), the standard facts, the agreement principle, and Lemma 1 (orbit-finite iff bounded supports; moved here from the intro in the sixth round, as its proof uses these facts). A margin sentence notes that Orbit_S(x) need not lie in a set containing x, which is why there is a monster set. 1.2 Dimension and generic points: Def 2, and unnumbered lemmas on the support and dimension of an orbit, on the generic points of an orbit, and on the generic points of a set. 1.3 Morley measure: Def 3, and an unnumbered lemma whose part (b) covers injections (its old part (a), μ(#_T X) = μ(X), went in the tenth round). 1.4 Generic fixing: Definition 4 (generic fixing; it depends only on the set Orbit_S(x), with a one-line sanity check in the margin); one sentence on equivariance (for π ∈ Aut_S(A), f^π generically fixes Orbit_S(x); cited as "by equivariance"); the Fixing Lemma, parts (a)–(d) ((a) five equivalent forms of generic fixing, each implying the next, with (v) ⇒ (i) the real work; (b) composites; (c) same-dimension single-orbit subsets, both directions; (d) Rotation: for S ⊇ supp(g) ∪ supp(Y), gh generically fixes Orbit_S(x) ⇒ hg generically fixes Orbit_S(xg), since the thirteenth round; before, with S′ and a freshness hypothesis on x). Since the twelfth round, the generic-points-of-an-orbit lemma (b) is the same-dimension statement too. |
+| 2 Traps and leaks | Def 5 (trap), leaks (unnumbered), Lemma 6 (a trap or a leak implies orbit-infinite; the user moved it before the Transfer Lemma), the Transfer Lemma (along a tagging y ↦ ⌜y⌝ of a subset Y ⊆ X into X′; yf ∈ Y is part of the statement; the margin cube of round 11 is back since the thirteenth round, with the condition's path in red: Y down the tagging to ⌜Y⌝, into X′, along f′, back into ⌜Y⌝; in round 12 it was two triangles). |
+| 3 The induction | trapless and leakless; Theorem 7 (trapless and leakless implies orbit-finite), introduced as the converse of Lemma 6; μ(Σ), the base case, and the inductive hypothesis (Theorem 7, standing until the end of §7); the forward plan; the same plan in reverse, §7 → §6 → §5 → §4, is only in the RUNNING two-lines note at the start of §3 (since the thirteenth round; in round 12 also a main-text paragraph). A \newpage ends §3, as its margin is full. |
+| 4 Generators acting trivially on generic points | Opens with strong sets (no intro paragraph); Def 8 (renaming x^{X→Y}, one sentence, then one on why it is well defined); Lemma 9 (Renaming: (a) supp_Y(x^{X→Y}) = supp_X(x), so renaming preserves each #_T; (b) x^{X→X} = x and composition; (c) the map #_{supp Y} X → #_{supp X} Y is supported by supp X ∪ supp Y); acting canonically (the display has no tag since the eleventh round); the two-lines blocks N_ab → N_cd (since the twelfth round; before, q_abc restricted to its images L_abc). 4.1 Quotient: standing assumption that every morphism of ⟨Δ⟩ acts canonically; tags ⌜x⌝^X_Z; X/Z, f/Z, Δ′; Claims 10–12; Lemma 13 (⟨Δ⟩ orbit-finite, by the inductive hypothesis). 4.2 Generically trivial generators: the weaker (†) (called (‡) before the eleventh round); Lemma 14 ((†) for all of ⟨Δ⟩ gives canonical action for all, if trapless and leakless); Def 15 (generically trivial: every morphism of ⟨Δ⟩ satisfies (†)); Theorem 16 (generically trivial and trapless and leakless implies orbit-finite). |
 | 5 Top generators, strong objects | top and low; Claims 17–21; Lemma 22 (Factorisation); Theorem 23. |
 | 6 Top generators | named objects; Lemma 24 (Naming); Theorem 25. |
 | 7 All generators | Σ_top, Σ_low, Γ and Γ′ (the tagged chain in Γ′ described once, after the diagram); Claims 26, 27; Theorem 28; Remark 29. |
-| Appendix A Leaks are redundant (was §8) | Lemma 6 and Theorem 7 give "orbit-finite iff trapless and leakless". Theorem 30: ⟨Σ⟩ is orbit-finite iff it is trapless. It follows from Lemma 31 (a composite of copies of a leak is a trap), which is proved through Claims 32 (g_n moves x_0), 33 (Shift), 34 (transient atoms are recent) and 35 (y g_n = y). Since the tenth round, types are (S ∪ P)-orbits, with P the persistent atoms; there are no ordered lists. |
+| (Appendix A) | Removed in the eleventh round. It proved Theorem 30 (orbit-finite iff trapless) through Lemma 31 (a composite of copies of a leak is a trap). The LaTeX is kept verbatim in ../loss-redundancy.md §6, with instructions to restore it. |
 
 The inductive hypothesis is used in Lemma 13 (for Δ′) and Theorem 28 (for Γ′).
 
@@ -366,6 +366,183 @@ Not applied: the review's proposals the verifiers split on or that undo the user
 
 The preamble no longer loads `yjj-misc26.sty`. It keeps what the file uses: mathtools (for \xmapsto), amssymb (\varnothing, \subsetneq; it also loads amsfonts, so that line went), amsthm, enumitem with shortlabels (for `[(a)]`) and the bold-dash \labelitemi, tikz-cd, the TikZ libraries positioning and decorations.pathreplacing, the environments theorem, lemma, claim, definition and remark (numbered together; the remark ends with ♮), and the macros \A, \N, \Aut. It drops biblatex (there is no \cite; it also printed the warning "Patching footnotes failed"), stmaryrd, cancel, quiver, booktabs, mathrsfs, `\let\Bbbk\relax`, the other TikZ libraries, the unused environments (corollary, fact, conjecture, example, non-example, innerproof) and the unused macros. Without positioning, three sketches (pp. 13, 15, 17) shift, because it changes how diagonal offsets such as `above right=-3pt` are read. The PDF is pixel-identical to the one before. An old `aux/MT26.aux` still holds biblatex commands and stops the first build with `-halt-on-error`; delete it (it was deleted here). `yjj-misc26.sty` was then deleted from this folder (the build without it is pixel-identical).
 
+## Eleventh round (the user's seven items; 2026-12-08)
+
+1. **Transfer Lemma.** The statement now says yf ∈ Y explicitly; before, it was only implicit in ⌜yf⌝. A margin cube shows the statement:
+   - the front face is f over f′, the back face is the dashed restrictions Y ⇢ Y over ⌜Y⌝ ⇢ ⌜Y⌝;
+   - the diagonals are ⊇ and the verticals are hooks;
+   - "the cube commutes" is the statement.
+
+   The user asked whether the top and bottom faces commuting gives the back face. It does not, because there is no edge X → X′:
+   - the bottom face commutes by the definition of the dashed arrows;
+   - the top face is yf ∈ Y;
+   - the back face, ⌜yf⌝ = ⌜y⌝f′, is the real condition.
+
+   The del′_a note moved to the start of the proof. The typical-use note is now at the last line of the proof, and ends with "the cube is just its back face". The first bullet of the proof says xf ∈ Y.
+2. **Def 8.** The paragraph on the permutations with X^π = Y went. Def 8 is one sentence: x^{X→Y} = x^π for any π with X^π = Y that fixes every atom of supp_X(x). One sentence after it says why this is well defined. The renaming example note now sits at Lemma 9.
+3. **Lemma 9(c)** names the map: "Renaming #_{supp Y} X → #_{supp X} Y, x ↦ x^{X→Y}, is supported by supp X ∪ supp Y". The proof conjugates π by σ ∈ Aut_{supp X ∪ supp Y}(A).
+4. **(†).** The tag on the canonical-action display was never cited, so it went. The old (‡) is now (†), everywhere.
+5. **Running example.** The user proposed the endomorphism of binom(A,2) sending {a,b} ↦ {a,c}, {a,x} ↦ {b,x} for x ≠ b, and the rest ↦ {a,b}, then asked to take its restriction category. Workflow wf_d5353252-f80 (three designers, each with a refuter, plus brute force) checked it:
+   - the map itself is orbit-finite, but low, and not canonical: binom(A,2) is equivariant and all its points are generic, so a canonical endomorphism of it is the identity;
+   - restricted to its images, the binom version fails, because the image is not strong (the transposition of a and c fixes it);
+   - so §4 uses the A^(2) version. For distinct a, b, c, q_abc sends (a,b) ↦ (a,c), (a,x) ↦ (b,x) for x ≠ b, and the rest ↦ (b,a);
+   - the rest must go to (b,a): sending it to (a,b) gives a trap, q_abc q_bea q_eab, witnessed by ((a,b), {a,e}).
+
+   The image L_abc = {(b,x) : x ≠ b} ⊔ {(a,c)}, a line and a point, is strong. Δ is the set of restrictions L_abc → L_bde of q_bde. Every composite L_abc → L_a′b′c′ is one bijection, fixed by its ends, with support ⊆ {a, b, c, a′, b′, c′}. So ⟨Δ⟩ is orbit-finite, and every morphism acts canonically, with a renaming that is not the identity. Brute force at N = 10: 720 composites out of L_012, each equal to that bijection, each canonical; max μ(X/Z) = (0,7).
+
+   Uses:
+   - the RUNNING note after Lemma 9, with a sketch of q_bde, then q_dfe;
+   - the sentence on canonical action;
+   - the quotient note, q_bde/Z with Z = L_bde, with μ(Δ′) = (0,7) < (1,1) and a two-column sketch;
+   - the Claim 11 note: Y_1 = {(b,a), (b,c)} ⊊ Y_2 = Y_1 ∪ {(a,c)};
+   - §4.2, where the example is generically trivial;
+   - the §7 example: Σ = {q_abc} is all low, and its restrictions to the images L_abc are the running example (a′ = b) plus low maps with at most 2 image points (a′ ≠ b);
+   - one line in the Γ′ note.
+
+   Limits: the only endomorphisms are identities, and every X/Z is finite. So Claim 12 and Lemma 14, Step 1, are vacuous on this example.
+6. **§4.1.**
+   - The #_{supp Z} X oval is shaded, with the new colour sketchshade (MidnightBlue!25).
+   - Claim 10 is untouched: the user will clean it up.
+   - Claim 11: k is now K. The exit-path note went. A new abstract Venn note shows how f_1 ⋯ f_n maps X_0, part by part: the # part is renamed; the onion of exit sets goes by h_i, f_{i+1}, then renaming; the rest goes by h_n. The running-example exits are added below it.
+   - Claim 12: the dichotomy is an itemize. The path note went; in its place is the Transfer Lemma cube for Y = X_0 ∖ #_{supp Z} X_0 and ⌜Y⌝ = X_0/Z ∖ {⌜⊥⌝}.
+   - The §7 restriction note is now the back face of the cube, and the text says y f_1 ⋯ f_n = y g ∈ Y_1.
+   - "The top one on page 17" was read as the exit-path note, since p. 17 had no notes. That note is replaced by the Venn note.
+7. **Appendix A** is removed. It is kept verbatim in ../loss-redundancy.md §6, with instructions to restore it. ../trap-length-bound.md now points there. The title still says "-- no traps", which rested on the appendix; this is raised with the user and not changed.
+
+Layout:
+- Lemma 6's proof-idea note is at "By equivariance".
+- The §5 RUNNING note is at "Next we record"; the X* note is at "For a morphism".
+- Lemma 22's block note is at "In the base case", and its braces note at "for j = 0, …, m−1", on the next page.
+- 26 pages, no overfull boxes, no note runs off a page, and every page has a note.
+- Prose lines are broken with linebreak.py (whitespace only, pixel-identical), and four more by hand.
+- The date line is "8 December 2026, 22:00".
+
+Follow-up (same evening):
+- **Your edits, kept.** §3 overview; "Recall (e.g. from Tzevelekos)"; the well-definedness sentences after Def 8; Claim 10's statement; the RUNNING sketch caption removed; the staircase note.
+- **Two slips fixed:**
+  - Lemma 9(b) had \gen{\supp(X)} X, which renders as ⟨supp(X)⟩ X; it is now \Gen;
+  - Def 8's added sentence said "outside supp(X) → supp(Y)"; it now says supp(X) ∪ supp(Y).
+- **Claim 12.** The proof lists in an itemize what T contains: supp(X_j); supp(f); supp(y). The last one is used in the zg ≠ z bullet.
+- **Layout.**
+  - Lemma 22's block note is raised by 3 lines.
+  - The Γ′ note is now at "The trick here is".
+  - No note runs off a page, and every page has a note.
+- **A simpler proof of Claim 12?** Workflow wf_1578b90d-f87 found none: five angles, all correct, all local polish. The rotation-fact version and the findings are in ../claim12-rotation.md. MT26.tex is unchanged apart from the itemize.
+
+Backups, all in /private/tmp/claude-501/s/570068356735/scratchpad/r12/:
+- orig.tex (before the round);
+- work-before-example.tex (before the new example);
+- appendix-A.tex.
+
+## Seventeenth round (slanted inequalities; a review of the whole file; 2026-12-10)
+
+**\leqslant, \geqslant.** At the user's request, every \leq (40) and \geq (13) became \leqslant and \geqslant; two source lines past 110 characters were split (PDF unchanged).
+
+**Review.** Five independent reviewers: one each for §1, §2–§4 up to the quotient, §4's quotient and generically trivial generators, §5–§7, and a whole-file consistency pass (naming, cross-references, terminology, the running example, the log). None found a mathematical error in the arguments. Applied:
+- §1: orbit lemma (b) states its hypothesis with no quantifier, as Fixing Lemma (c) does ("If Orbit_A′(x′) ⊆ Orbit_A(x) has the same dimension, then #_B Orbit_A′(x′) is a subset of #_B Orbit_A(x)"; the "for some x′" of the sixteenth round bound x′ in the hypothesis only); Fixing Lemma (c) "where A′ ⊇ supp(X)" (finiteness from the guideline, as in (b)); the proof of orbit lemma (a) cites the previous lemma for dim(Orbit_{A∪B}(x^π)) instead of "it is easy to check"; "non-empty" → "nonempty" (twice); supp((x, x′)) → supp(x, x′); support statements larger set first: "same atoms in A ⊇ supp(Y)", "supp(X) ⊇ supp(x) for every x ∈ X" (base case), "as B ⊇ supp(y)" (Claim 12).
+- §2: leak condition 2 "is missing from supp(xf)" (was "is lost in"); transposition example "witnessed by (a, ∅) and by (b, ∅)"; a comma in Lemma 6.
+- §3: "the inductive hypothesis (IH)", so the abbreviation is introduced in the main text.
+- §4: renaming lemma (b) "the identity is a π as in Definition 8; so x^{X→X} = x"; (c) ends with its conclusion ("renaming is supported by supp(X) ∪ supp(Y)"); the sentence after "acts canonically" cites Lemma 9(b) without repeating it; the blocks note "let Δ consist of the blocks" (Δ is introduced only in §4.1). §4.1: "As the objects lie in a single orbit, they all have measure (r, d)" (Claim 10 uses dim(X) = r); ⊥ avoids every object of ⟨Δ⟩ (was "of Δ"). Claim 12: "(where f_{i+1} ⋯ f_n is the identity if i = n)", as the dichotomy allows i = n; a blank line before the display of g removed (it made a spurious paragraph break and an extra line of space). Lemma 14, Step 2: A → B (A also meant supp(X) in Step 1), g_A → g_B; "First we find an opposite morphism" (was "A first step is …", inside Step 2).
+- §5: Claim 17 "As A ⊇ supp(f) ∪ supp(Y)" (the step supp_A(x) ⊇ supp_A(xf) needs supp(f)); Claim 18's induction replaced by "So composites of top morphisms are top. The generators are top, and so is the identity …"; X* "has at most d·r! elements, as #_∅ X consists of d supp(X)-orbits and supp_X(x) has r! lists"; the (𝔸 choose 2) example "and μ(Y) = (2, 1) = μ(𝔸^(2)), so top in {f}" (onto alone does not make a map top); the top-generators note "(thick for m_abc)" (s_ab is not drawn).
+- §7: "y ↦ (y, Y)" on Xf (was x); "every morphism … ∈ Γ satisfies" (dropped "here").
+
+Rejected: absorbing supp(X_0) ∪ supp(X_n) into supp(h_i) in Claim 11's bounds (the user prefers readable bounds); x as the atom in the two-lines example (the user's choice, replacing u); trimming the π Venn note, the Claim 26 note and the keep/swap note (each explains its own figure); the N_ab reminder in the blocks note (restated deliberately). Flagged to the user, unchanged: measure lemma (c) says supp_A(xf) = supp_A(x) for injective f without the reason (the inverse is A-supported), which the user cut on 2026-12-08; d is both an atom and the degree in some margin notes; Claim 10's aside cites μ(#_B X) = μ(X), which is no longer stated; h_a and t_ab are reused without a RUNNING heading.
+
+Layout: 26 pages, no overfull boxes, no overflow; pp. 12, 16, 20, 26 start a line differently, every note still beside its anchor. Date line "10 December 2026, 02:11". Backups v5/aux/backups/r16c-leqslant.tex, r17-final.tex.
+
+**Repository.** .DS_Store is untracked (the .gitignore already listed it). The compiled PDF is committed as v5/MT26.pdf, a copy of aux/MT26.pdf: refresh it after editing the source (aux/ stays ignored).
+
+## Sixteenth round (A, B, C; 2026-12-10)
+
+At the user's request, the finite sets of atoms are now A, B, C (were S, T, C): S became A and T became B everywhere (492 occurrences, all in math: Orbit_A, supp_A, Aut_A(𝔸), #_B, A′, B′, the p. 15 and p. 16 Venn labels), and the guideline in §1 reads "A, B, C are finite sets of atoms". A clashed with nothing: the other standalone A's are sentence-initial articles; B was unused. Italic A and B are wider than S and T, so three fixes kept every page break where it was:
+1. §1.1 display supp_A(x) = … and Orbit_A(x) = …: \qquad around "and" became \quad (it was 6pt too wide).
+2. "Now we specialise to a single orbit": "outside A: we have supp(x^π) = supp(x)^π" lost "we have" (the paragraph had grown by a line).
+3. Orbit lemma (b): "for some finite A′ and some x′" became "for some x′" (finiteness is in the guideline; the item had grown by a line, and \looseness=-1 did not recover it).
+
+26 pages, no overfull boxes, no overflow; every page starts where it did. Date line "10 December 2026, 00:54". Backup v5/aux/backups/r16-final.tex (before the round: r15-final.tex).
+
+Follow-up: the dashed return of z's ring in the Claim 12 cylinders (p. 16) ended in a hook about 0.3pt long at x^π, which the 2pt shortening turned into a stray arrowhead beside x^π. The arc now stops at u = −152° (about 2pt from x^π), with no shortening, so it comes down the back into x^π. Date line "10 December 2026, 01:14". Backup v5/aux/backups/r16b-final.tex.
+
+## Fifteenth round (the user's three remarks; 2026-12-10)
+
+The user had shortened the cylinder's sentence to "Rolled up:" (kept as the start of the new sentence).
+1. **Fixing Lemma (d) cylinder: the order of the argument.** Tried: three numbered steps (1 = g, 2 = h stopping short of x', 3 = g again, beside step 1) with a sentence. Reverted at the user's request: the note is the user's version (the fourteenth-round cylinder, text "Rolled up:" only, raised 2 lines).
+2. **p. 11, strong-set sketch:** the swap arrow over a, b was a flat bend with shortened ends (arrowheads askew); now drawn from just above each point with out=65, in=115, no shortening.
+3. **p. 14, Claim 11 sketch:** four cuts, labelled as stacked columns hanging from leaders of equal height, aligned on "=" (an aligned environment in the node, \jot = 0): Y_1; Y_2; Y_3 / = Y_4; Y_5 / = ⋯ / = Y_n (the user's suggestion). The cuts bulge gently to the right (parabolic arcs, 0.13cm), so each Y_i visibly contains the slices to its left; the shaded part keeps its straight edge. So no exit after step 5: the step-n slice and the rows X_6, X_{n−1} went (axis X_1, …, X_5, ⋮, X_n). Bottom-aligned stacks read across as "Y_2 = Y_4 = Y_n", hence the top alignment.
+
+26 pages, no overfull boxes, no overflow; only pp. 11 and 14 changed (p. 7 back to the user's version). Date line "10 December 2026, 00:45". Backup v5/aux/backups/r15-final.tex (the user's version before the round: r14-user.tex).
+
+## Fourteenth round (the user's three items; 2026-12-09, night)
+
+Workflow wf_b11b7b0d-ee3: one designer per figure on its own copy, an adversarial checker each (the cylinder also a reviser and a second check), and for the examples five proposers, a brute-force verifier per candidate, and a judge.
+
+1. **Fixing Lemma (d): the cylinder.** Below the zigzag, in the same note: "Rolled up: one ring, gh at X, hg at Y." and one cylinder (radius 0.7, same projection and style as Claim 12's) with rows X and Y on the front; x' (red) goes by g (red) down to x'g (blue), and h (blue) takes it round the back to x'. The note is raised 2 lines (its ink ends at 674pt). First check: the x'g label touched the outline; fixed by a slightly larger radius; second check ok.
+2. **p. 15: π and T as a Venn diagram**, at "Let T": T a rounded rectangle containing S and supp_S(x) (blue), and π (red, two-headed: a swap) exchanging supp_S(x) with supp_S(x)^π outside T; text "π swaps the atoms supp_S(x) of x outside S with atoms outside T, fixing all else. So supp_S(x^π) = supp_S(x)^π avoids T: x^π ∈ #_T Orbit_S(x)." The p. 16 Venn uses the same geometry; its first sentence became "Now add y to the picture: under π, …". Checker: ok (nits: the p. 16 figure draws supp(X_i) ∪ supp(Z) where p. 15 draws S; arrowheads differ, both correct).
+3. **Other global running examples**: report in claude/running-examples.md. Short answer: a few exist (two lines with a lock; three lines, with (−)^* onto S_3; a marked-pair automaton whose Γ' is two lines), none better overall; every example that exercises §4–§6 at the top level is a variant of two lines, since one equivariant state set is a single strong object with trivial renaming.
+
+Layout: 26 pages, no overfull boxes, no overflow; only pp. 7, 15, 16 changed. Date line "9 December 2026, 23:36". Backup v5/aux/backups/r14-final.tex.
+
+## Thirteenth round (the user's five items; 2026-12-09, evening)
+
+Designed in workflow wf_82355b2a-1ac (one designer per item on its own copy, an adversarial checker each, a reviser where the checker found should-fix issues), merged by hand, then reviewed by workflow wf_3ab3f184-837.
+
+1. **Transfer Lemma cube, back, with the condition in red.** The round-11 cube returns in the statement, the typical-use note ("the cube is just its back face"), Claim 12's note and Claim 26's note ("the back face of the cube"). The ⊇ markings are now visible arrows: on the left, inclusion hooks Y ↪ X and ⌜Y⌝ ↪ X′; on the right, dashed "lands in" partial identities X ⇢ Y and X′ ⇢ ⌜Y⌝. The red path is the user's: from the top-left Y down the tagging to ⌜Y⌝, down-left into X′, right along f′, back into ⌜Y⌝. The sentence: "the cube in the margin commutes wherever its red path is defined, where the dashed arrows are the partial maps f, f′ and identities, restricted to Y and ⌜Y⌝". In Claim 12 the path uses h, defined where h avoids ⌜⊥⌝. In the two squares, the left vertical and the bottom arrow are red. The cube recovered from the transcript of the previous conversation (the scratchpad backups had been wiped).
+2. **Reverse plan only in the margin; constant low generator.** The main-text paragraph "In reverse, the proof takes a given Σ apart …" is gone. The RUNNING note at "Call" (raised 2 lines) has a heading "The proof in reverse." and gives each stage in general, then for the example. The low generator q_ab is replaced by const_ab : X_ab → X_ab, the constant (a, b): right absorbing in End(X_ab), i.e. f const_ab = const_ab for every endomorphism f of X_ab (first called z_ab; renamed after the review, as z is a point letter). Every composite maps lines onto lines keeping x, or is constant; graph supports ≤ 4 atoms. §7: Γ is the constants X_ab → X_cd with value (c, d) (closed under composition); Γ′ the maps between tagged points, μ = (0, 1), the base case. §§4–6 unchanged. Checked by brute force with 7, 9 and 11 atoms. A \newpage now ends §3: without the paragraph, §4's first note would land on p. 10, whose margin is full.
+3. **Claim 11 sketch (p. 14).** The shaded parts are labelled in the figure (#_{supp X_n} X_0 and #_{supp X_0} X_n). The exit sets are bread slices of X_0, cut by vertical lines labelled Y_1, Y_2, Y_3 = Y_4, Y_5 = Y_6, Y_n ("Y_i: the white slices left of its cut"; first Y_3 = Y_4 = Y_5 and Y_6 = Y_7, changed at the user's request after the round). Below, a time axis X_1, …, X_6, …, X_{n−1}, X_n with one trajectory per part: dotted = through the tags by the f_j/X_n, thick solid = f_{i+1}, dashed = renaming; legend under the figure. The note moved to "Moreover" (p. 14).
+4. **Claim 12 staircase → cylinder (p. 16).** x ↦ y and x^π ↦ y^π are exact translates. The rows X_0, X_i, X_0, X_i^π lie on the front of a horizontal cylinder; the return of y^π goes behind it (dashed) and over the top to zg, so g goes once around and z, zg lie on the same line X_i (zg shaded, z not). The flat staircase alternative is in the workflow folder (r15/claim12/alt-flat-staircase.tex). The note is no longer raised (its anchor is now at the top of p. 16).
+5. **Fixing Lemma (d) restated, new sketches.** (d): "Let X →g Y →h X be morphisms such that S contains supp(g) and supp(Y). If gh generically fixes Orbit_S(x), then hg generically fixes Orbit_S(xg)." The proof picks a separate generic point x′ ∈ #_T Orbit_S(x), T = supp(gh) ∪ supp(hg), and uses the Morley-measure lemma (b) for Orbit_S(x)g = Orbit_S(xg) and supp_S(x′g) ⊆ supp_S(x′). The old (d) is the new (d) plus (c). Claim 12's first bullet: f f^π generically fixes Orbit_S(x) by (b), and its same-dimension subset Orbit_{S′}(x^π) by (c); then (d). Sketch for (d): rows X, Y, X, Y; points of Orbit_S(x) and g-arrows red, points of Orbit_S(xg) and h-arrows blue; one zigzag x′ → x′g → x′ → x′g read from either start, with a red brace gh and a blue brace hg; the representative x and xg sit outside the shading. The same sketch at Claim 12's first bullet (red brace f f^π, blue brace g).
+
+Layout: notes moved to "Moreover" (Claim 11, p. 14), "which is in ⟨Δ⟩" (the cycle, p. 18), "which has at most d·r!" (the X^* example, p. 20) and "For a morphism" (the keep/swap example, p. 20; the two §5 example notes swapped order). 26 pages, no overfull boxes, no note runs off a page or into the running head, every page has a note. linebreak.py: pixel-identical. Date line "9 December 2026, 21:06" after the review: 26 pages, no overfull boxes, no overflow, every page has a note; pdfsame identical after linebreak.
+
+Backups: v5/aux/backups/r12-final.tex (before the round), v5/aux/backups/r13-merged.tex, v5/aux/backups/r13-pre-review-fixes.tex, v5/aux/backups/r13-final.tex.
+
+Review (workflow wf_3ab3f184-837; three lenses: mathematics, rendering, fidelity to the five items). No errors; all five items met. Applied:
+- z_ab renamed const_ab (z is reserved for points; \const exists), in all six places;
+- "right absorbing" made precise: "right absorbing in End(X_ab)" (the equation f z = z holds only for endomorphisms of X_ab);
+- the §7 stage of the reverse plan: "restrict the others, after top ones, to each other's images"; the next sentence shortened to "Here: maps between points, base case." so that p. 10 still fits (ink at 690pt of 692);
+- cylinder note: "so z, unlike y, avoids the shading on X_i" (it said x^π and x, which are drawn on X_0); the note raised 1 line and the cylinder drawn at y = 1cm, so the zigzag note sits nearer its bullet;
+- Claim 12's zigzag note: "As in the Fixing Lemma (d), whose hg is our g, with";
+- the §7 example note at "Finally, let" no longer raised by 4.25 lines (the shorter Γ made it start above the §7 heading).
+Not changed, for the user: the base-case note on p. 10 sits below its anchor, beside the overview (as in round 12); the running example writes points of X_ab as (u, x), with u ∈ {a, b} an atom (the naming guideline keeps u, v, w out).
+
+Follow-ups (2026-12-09, late; the user's three remarks):
+- Claim 11 sketch: the cuts are labelled Y_1, Y_2, Y_3 = Y_4, Y_5 = Y_6, Y_n (the user wrote "Y3 = Y4, Y5 = Y5", read as Y_5 = Y_6). The fourth slice exits at step 5; the X_7 row went. Checked by workflow wf_8e315711-d51 (proof fidelity and rendering): no problems.
+- The letter u is gone from the two-lines example: s_ab and m_abc are "(a, x) ↦ (b, x) and (b, x) ↦ (a, x), resp. (c, x)" (no φ); §4 says "the points (a, x) and (b, x) with x ∈ {a, b}"; the X/Z note counts "two for each x ∈ supp(X) ∪ supp(Z), and ⊥". p. 10's margin now ends at 692pt, level with the main text's lowest descenders: full.
+- Claim 12: two cylinders, as the user suggested, glued along the line X_0: f goes once around the upper one (rows X_0, X_i), f^π once around the lower one (rows X_0, X_i^π), which is drawn as its mirror image, so x ↦ y and x^π ↦ y^π are mirrored rather than parallel. x^π ↦ z ↦ x^π is a closed ring on the upper cylinder (x^π f = x^π), and g is one figure eight from z to zg: the rest of the upper ring, all of the lower one, then f_1 ⋯ f_i up to zg. Radius 0.56cm and length 2.35cm, so the note is only 5pt taller than the single cylinder.
+- 26 pages, no overfull boxes, no overflow, every page has a note. Date line "9 December 2026, 22:24".
+
+## Twelfth round (the rotation proof and the user's five items; 2026-12-09)
+
+0. **Rotation proof of Claim 12, in the main text** (the user: "put them in the main text"). The draft in ../claim12-rotation.md went in as written: Fixing Lemma (d) "Rotation" (gh generically fixes Orbit_S(x), x ∈ #_{supp(g) ∪ supp(Y)} Orbit_S(x) ⇒ hg generically fixes Orbit_{S′}(xg), S′ = S ∪ supp(g) ∪ supp(Y)), the Fact A sentence after the canonical-action display, and Claim 12's proof via (d), with i straight from the dichotomy and witness (z, S′).
+1. **Fixing Lemma (c), and the generic-points lemma (b).** The user suggested: if f generically fixes a single orbit, it generically fixes every single-orbit subset of the same dimension.
+   - Lemma (b) is now: if Orbit_{S′}(x′) ⊆ Orbit_S(x) has the same dimension, then #_T Orbit_{S′}(x′) ⊆ #_T Orbit_S(x). Proof: supp_{Y′}(y) ⊆ supp_Y(y) for y ∈ Y′ (an atom of supp(Y) in y would lie in every point of Y ⊇ Y′, so in supp(Y′)); equal sizes give equality. Example: S′ ⊇ S, same dimension iff S′ ∖ S avoids supp(x). The margin note: Orbit_{{a,b}}(x) = {x} ⊆ Orbit_S(x), but #_T{x} ⊄ #_T Orbit_S(x), as the dimension drops.
+   - Fixing Lemma (c) is now an iff: for Orbit_{S′}(x′) ⊆ Orbit_S(x) of the same dimension, f generically fixes one iff it fixes the other. The converse direction holds because #_{supp f} Orbit_{S′}(x′) is a nonempty subset of #_{supp f} Orbit_S(x), and (a)(v) applies. The Examples note (del_a, h_a) ends "so (c) needs the same dimension, in both directions".
+   - The model-theory tangent is answered in the reply, not in the notes (see the conversation of 2026-12-09).
+2. **Fixing Lemma (d) sketch.** A zigzag (Cantor–Bernstein style) note in the proof of (d): rows X and Y; red arrows go down along g, blue arrows come back along h; the shaded generic points of Orbit_S(x) return, so their images are fixed by hg. The same sketch, with rows X_0 and X_i, red f_1 ⋯ f_i and blue (f_{i+1} ⋯ f_n) f^π, is at Claim 12's first bullet.
+3. **Fixing Lemma (a).** Five clauses: (i) all points, all T ⊇ supp f; (ii) all points of #_{supp f}, i.e. generic fixing; (iii) all points, some T ⊇ supp f; (iv) all points, some T; (v) some point, some T ⊇ supp f. Going down is easy: (i) ⇒ (ii) ⇒ (iii) take T = supp f; (iii) ⇒ (iv) is trivial; (iv) ⇒ (v) as #_{T ∪ supp f} is a nonempty subset of #_T. The work is in (v) ⇒ (i), the orbit argument.
+4. **Transfer Lemma diagram.** The cube is gone. Two triangles, side by side: Y ↪ X →f X ⇢ Y (dashed: the partial identity defined on Y), and ⌜Y⌝ ↪ X′ →f′ X′ ⇢ ⌜Y⌝, with the tagging Y → ⌜Y⌝ on top. The path down from ⌜Y⌝, along f′, and back (red) is the condition: the diagram commutes wherever the red path is defined. The typical-use note shows the square (the dashed arrows are identities). Claim 12's note uses the triangles for X_0 and X_0/Z, f and h; Claim 26's note keeps the square, since both paths are defined everywhere.
+5. **One running example, §3 to §7.** After the forward plan, §3 explains the proof in reverse (§7 sets the top generators aside and restricts the rest to their images; §6 names; §5 cuts composites into blocks; §4 quotients), and a long note at "Call" follows one example down the reductions, an upside-down copy of the Remark 29 reduction tree.
+   - The example, "two lines": X_ab = {a, b} × A, μ = (1, 2). Σ: s_ab (swap the lines), m_abc : X_ab → X_bc (shift), both (u, x) ↦ (φ(u), x); and q_ab : (a, x) ↦ (b, x), (b, x) ↦ (b, a). Composites send each line onto a line keeping x, or to a point; supports ≤ 6 atoms; orbit-finite.
+   - q_ab is the user's q_abc read on full lines: the special point (a, b) ↦ (a, c) is dropped, as on full lines (a, b) ↦ (b, b) is available. With the special point, q mixed with m is orbit-infinite (supports grow by 2 per round), so it cannot stay.
+   - §7: s, m top; q low (image one line, (1, 1)); Γ = the maps X_ab → X_cd sending one line onto line d and the other to (d, c); Γ is not closed under composition (q_ab q_ba fixes line a and sends line b to (a, a)); Γ′ again has top (shifts) and low (crushes) generators. The degree drops here, (1, 2) → (1, 1).
+   - §6: X_ab is not strong ((a b) swaps its lines); N_ab = {(a, b)} × X_ab and N_ba are.
+   - §5: (−)^* records keep or swap; N_ab^* = {line 1, line 2}; after f_0 = s_ab, the block s_ab m_abc m_bcd s_cd : N_ab → N_cd (the judge's fix: the word s m m s on its own has *-prefixes swap, swap, swap, keep, so its blocks are the single m's).
+   - §4: Δ = the blocks N_ab → N_cd, (a, x) ↦ (c, x), (b, x) ↦ (d, x); canonical on generic points, not renaming at (a, a) ↦ (c, a); f/Z for N_ab → N_bc with Z = N_bc; μ(Δ′) = (0, 9) < (1, 2): the dimension drops here; exits Y_1 = column a ⊊ Y_2 = columns a, b.
+   - Removed: the q_abc/L_abc example (§4, §7), the (s, e_bc) example of §5, the A ∖ {a, b} naming example, and the del_a/const_⊥ top/low example. Kept: del_a (p. 1), t_ab, h_a, del′_a, the base case, A^(2) → binom(A, 2).
+   - Limits: Lemma 14, Step 1, is vacuous on the running example (the endomorphisms among blocks are identities); Claim 12's hypothesis never holds there, though its ⊥-case can be shown (N_ab → N_ef → N_ab composes to the identity, yet h sends columns a and b to ⌜⊥⌝ for Z = N_cd with e, f fresh; offered to the user, not added). The braces figure of Lemma 22 keeps its abstract labels (the example has only keep/swap).
+
+Checks: workflow wf_c6a13498-81f.
+- verify:lemmas: the new (b), (a)(i)–(v), (c), (d) and Claim 12 are correct.
+- verify:two-lines and check:fresh: the example is correct; precision fixes applied (blocks rename only generic points, (a, a) ↦ (c, a); s m m s instead of s m s, which equals m).
+- design:salvage-q: q on full lines ties with the fold k of the first design, and wins on keeping the user's formula and a non-degenerate §7; brute force at N = 9 (2016 morphisms from X_01, all of the stated shape).
+- check:salvage-q: no trap or leak, measures and classifications correct; independent BFS (570, 924, 1400 morphisms at N = 6, 7, 8; max support 5, as after a q the image is one line). Its issues were in the designer's write-up only (an incomplete list of named m's; "any line-shifting map" should be "m"); the notes say "every order of names", which is right.
+- verify:model-theory: the reply's claims on types (see the conversation).
+- judge: q on full lines (decided by §7: with k, Γ is closed under composition and the restriction step does no work). Fixes applied: the §5 block word, the §7 non-closure witness. Not applied (optional): the Claim 12 round trip, "(lines drawn as rows)", the exact count 2|{a, b} ∪ supp Z| + 1, the r = 1 remark.
+
+Layout: notes re-anchored on pp. 7–9 (trap examples at the trap's first item; "look for traps in ⟨Σ⟩" at Lemma 6; typical use at the start of the Transfer Lemma's proof), p. 18 (the cycle and "trapless and leakless is needed" moved from p. 17), and p. 26 (the reduction tree at the proof of Theorem 28). 26 pages, no overfull boxes, no note runs off a page (ink ≤ 692 pt), every page has a note. linebreak.py: pixel-identical. The date line is "9 December 2026, 14:49".
+
+Backups, in /private/tmp/claude-501/s/570068356735/scratchpad/r14/: pre-rot.tex (before the round), start.tex (rotation installed), pts1-4.tex (items 1–4), pre-layout.tex, pre-q.tex (the fold k version).
+
 ## Independent check of the fifth round (workflow wf_7294f7c1-39c)
 
 Four checkers (renaming and all its uses; Claim 35, re-derived step by step; the A∖{a} examples; global references), each followed by a refuter. Results are in /private/tmp/claude-501/s/270017679149/scratchpad/v5review-round5.json.
@@ -416,17 +593,17 @@ Four checkers covered the orbit lemma, §4.1, the trap and leak edits, and the w
 | Letters | Used for |
 |---------|----------|
 | a, b, c | atoms |
-| a⃗, b⃗, t⃗ | tuples of atoms (s⃗ went with the lists of Appendix A in the tenth round) |
-| S, T, C | finite sets of atoms |
+| a⃗, b⃗, c⃗ | tuples of atoms (s⃗ went with the lists of Appendix A in the tenth round; t⃗, never used, became c⃗ at the user's request on 2026-12-10; only a⃗ and b⃗ occur) |
+| A, B, C | finite sets of atoms (S, T, C until 2026-12-10, when S and T became A and B at the user's request) |
 | X, Y, Z | orbit-finite sets (objects, their subsets, single orbits) |
 | x, y, z | elements of these sets |
 | f, g, h | functions and morphisms |
 | Σ, Δ, Γ | sets of morphisms |
 | π, σ, τ | permutations of 𝔸 |
 
-Decorated letters (X', X_i, f*, f/Z, T_j, ...) follow the same pattern. The user ruled out u, v, w and W, which look like vectors. Letters for numbers (i, j, k, m, n, p, q, r, d, e, t; K, L, M', N, N', N_Δ) and θ (types in the proof of Lemma 31) are not covered by the guideline.
+Decorated letters (X', X_i, f*, f/Z, A′, ...) follow the same pattern. The user ruled out u, v, w and W, which look like vectors. Letters for numbers (i, j, k, m, n, p, q, r, d, e, t; K, L, M', N, N', N_Δ) and θ (types in the proof of Lemma 31) are not covered by the guideline.
 
-Support statements are written larger set first: S ⊇ supp(x), and supp(x) ∪ supp(f) ⊇ supp(xf). Inclusions between sets of points keep the ⊆ order. Permutations always act as exponents: x^π, T^π.
+Support statements are written larger set first: A ⊇ supp(x), and supp(x) ∪ supp(f) ⊇ supp(xf). Inclusions between sets of points keep the ⊆ order. Permutations always act as exponents: x^π, B^π.
 
 Renames made to follow the guideline (numbers as in v4; see ../v4/README.md for the mapping):
 - running example: Q → X; the constant maps c_a → g_a; k_a → h_a; the Trap example g_a → f'_a;
@@ -457,42 +634,38 @@ The user's rules:
 - Notes should explain more and pile up fewer examples.
 - A caption below a figure should not describe the obvious. So the explanation goes in the note's text above the figure, the figure carries labels, and a caption stays only where it is a legend: the timeline colours, the shaded parts, the values under the decomposition, the thick orbits, "the blue arrows compose to g".
 
-Where the notes are (as of the tenth round):
+Where the notes are (as of the fourteenth round):
 
 | Page | Note |
 |------|------|
-| 1 | RUNNING example: del_{a_1} del_{a_2} del_{a_3}; by contrast const_a const_b, on the same X (const_a fixes ⊥) |
-| 2 | the three orbits of x = (a, b) ∈ A^(2) (a list); Orbit_S(x) need not lie in a set containing x (monster set) |
-| 3 | dimension and generic points of A ⊔ A^(2) (the two #'s as a list); finite X: dim(X) ≤ 0 and #_T X = X |
-| 4 | supp(Orbit_S(x)) = S whenever Orbit_S(x) ≠ {x}, with a two-case proof (at "Then" in the single-orbit lemma); generic points of an orbit: τ's two cases, as id_A and as (b b′) (at "Let", inside the lemma); #_T need not preserve containment |
-| 5 | X = {a, b} × (A ∖ {a, b, c}): dim 1; "For T = {d} with d ∉ {a, b, c}" on its own paragraph |
-| 6 | generic fixing depends only on the set Orbit_S(x): a sanity check (at "But in fact") |
-| 7 | generic fixing: del_a and h_a; traps (at "An", Def 5, with the user's ninth-round additions); leaks (raised by 1.5 lines; only the lost atom) |
-| 8 | RUNNING example del′_a: look for traps in ⟨Σ⟩, not just in Σ (at "If", the Transfer Lemma's last paragraph); Transfer Lemma, typical use; Lemma 6, proof idea for n = 3: trap and leak sketches (at "Given"; legend "shaded: an atom lost", right-aligned) |
-| 9 | base case: g_{abc} (at "So any morphism", raised by 7 lines) |
-| 10 | strong sets; renaming from A∖{a} to A∖{b} |
-| 11 | RUNNING example of §4: Δ = {e_a}; X → X/Z schematic |
-| 12 | X/X for e_a |
-| 13 | Claim 11: generators, exits into the shaded part marked ⌜⊥⌝, the sets Y_i |
-| 14 | Claim 12: the dichotomy, f against h |
-| 15 | Claim 12: g as a staircase (at "We claim that the endomorphism", beside the definition of g); Venn diagram for zg ≠ z |
-| 16 | (‡) examples, with t_ab (at "We now lift", raised by 1.5 lines) |
-| 17 | trapless and leakless is needed: t_ab t_bc t_ca = (b c); the cycle X → X^π → ⋯ → X (both at "Now, in ⟨Δ⟩ we can find the morphisms", in Step 2) |
-| 18 | top and low (del_a, const_⊥; no legend) |
-| 19 | RUNNING example of §5 (s, e_bc); X* for it |
-| 20 | A^(2) → binom(A, 2) |
-| 21 | *-prefixes and blocks |
-| 22 | named copies of A ∖ {a, b} |
-| 23 | example of §7, e_a plus l_a (at "Finally, let", raised by 4.25 lines) |
-| 24 | generators of Γ′ |
-| 25 | the Transfer square, in the proof of Claim 26 |
-| 26 | how Theorems 16, 23, 25, 28 reduce to each other (at "The" of Remark 29) |
-| 27 | Appendix A starts here: del′_a del′_b, for Lemma 31; the blocks T_1, T_2, T_3 against S and supp(x_0) (at "Then", raised by 3 lines; no caption sentence) |
-| 28 | timeline of atoms (persistent, transient); Claim 33 (Shift): τ maps one run onto the other |
-| 29 | example: C is needed (f on A ⊔ Ā; raised by 1.5 lines) |
-| 30 | the two comparisons τ, τ′ of Claim 35 |
+| 1 | RUNNING example: del_{a_1} ⋯ del_{a_n}; by contrast const_a const_b |
+| 2 | the three orbits of x = (a, b) ∈ A^(2) (a list); monster set |
+| 3 | dimension and generic points of A ⊔ A^(2); finite X |
+| 4 | supp(Orbit_A(x)) = A whenever Orbit_A(x) ≠ {x}; generic points of an orbit (x = (a, b), A = {a}, B = {b}); τ's two cases; same dimension needed: #_B{x} ⊄ #_B Orbit_A(x) |
+| 5 | X = {a, b} × (A ∖ {a, b, c}): dim 1 |
+| 6 | generic fixing depends only on the set Orbit_A(x): a sanity check |
+| 7 | generic fixing: del_a and h_a, so Fixing Lemma (c) needs the same dimension both ways; the zigzag for (d): Orbit_A(x) red, Orbit_A(xg) blue, read from either start, and below it the zigzag rolled up into a ring on a cylinder ("Rolled up:"; raised 2 lines) |
+| 8 | traps: del_a, transpositions (at the trap's first item); del_a is a leak; "look for traps in ⟨Σ⟩": del′_a (at Lemma 6); Lemma 6, proof idea for n = 3 |
+| 9 | the Transfer Lemma cube, the condition's path in red (at "That is"); typical use: its back face, a square (at the start of the proof) |
+| 10 | RUNNING example: two lines (s_ab, m_abc top; const_ab low), then "The proof in reverse": §7 → §6 → §5 → §4 (at "Call", raised 2 lines); base case: g_{abc} |
+| 11 | strong sets; renaming from A∖{a} to A∖{b} |
+| 12 | Δ = the two-lines blocks N_ab → N_cd (sketch N_ab → N_bc); X → X/Z schematic |
+| 13 | f/Z for the block N_ab → N_bc, Z = N_bc; μ(Δ′) = (0, 9) |
+| 14 | Claim 11: how f_1 ⋯ f_n maps X_0: bread slices Y_i, a time axis, a legend (at "Moreover"); exits in the two-lines example |
+| 15 | Claim 12: the Transfer Lemma cube for X_0 and X_0/Z; π and B as a Venn diagram (at "Let B") |
+| 16 | Claim 12: two cylinders glued along X_0, f around the upper, f^π around the lower; g a figure eight (raised 1 line); the zigzag "as in Fixing Lemma (d)" (at the first bullet); Venn diagram for zg ≠ z (the p. 15 one with y added) |
+| 17 | (†) examples: del_a, t_ab |
+| 18 | the cycle X → X^π → ⋯ → X (at "which is in ⟨Δ⟩"); trapless and leakless is needed: t_ab t_bc t_ca (at "Now take any") |
+| 19 | top and low in the two-lines example: s_ab, m_abc top, const_ab low |
+| 20 | (−)^* in the two-lines example: N_ab^* = {line 1, line 2} (at "which has at most d·r!"); keep or swap (at "For a morphism") |
+| 21 | A^(2) → binom(A, 2) |
+| 22 | Lemma 22: f_0* g* = f_0* ⇒ g* = id; *-prefixes and blocks (braces) |
+| 23 | named versions N_ab, N_ba of X_ab |
+| 24 | §7 example: Σ_top = {s, m}, Σ_low = {const_ab}, Γ = the constants with value (c, d) (at "Finally, let") |
+| 25 | generators of Γ′; in the example, maps between tagged points: μ(Γ′) = (0, 1), the base case |
+| 26 | Claim 26: the back face of the Transfer Lemma cube; how Theorems 16, 23, 25, 28 reduce to each other (at "We saw above" in the proof of Theorem 28) |
 
-A note placed in vertical mode, directly after `\begin{definition}` or `\begin{lemma}`, adds space to the body and shifts every later page. Anchor such notes after the first word instead ("Let ", "An ", "If "). Where a note must start above its anchor, `\marginnote[-k\baselineskip]{...}` raises it (tufte's optional offset); used on pp. 7, 9, 16, 24, 28 and 29. A note that contains a list (mitems) must not sit directly after the start of a theorem environment: it then pulls the theorem head into the margin (round 8, p. 4).
+A note placed in vertical mode, directly after `\begin{definition}` or `\begin{lemma}`, adds space to the body and shifts every later page. Anchor such notes after the first word instead ("Let ", "An ", "If "). Where a note must start above its anchor, `\marginnote[-k\baselineskip]{...}` raises it (tufte's optional offset); used on pp. 7, 10, 11, 12, 16, 17 and 22 (as of the fourteenth round). A note that contains a list (mitems) must not sit directly after the start of a theorem environment: it then pulls the theorem head into the margin (round 8, p. 4).
 
 Anchors are fragile: a note between paragraphs, or near a page break, can land on the neighbouring page. After every build, check each page's margin, for example with `pdftotext -f N -l N -x 410 -y 30 -W 200 -H 740` (a bare page shows only the running head). A figure-only note, like the X/Z schematic on p. 12, shows only its labels. The text check misses a figure that runs off the page; so also check the rendered ink (round 8: `pdftoppm -r 72 -gray`, then the lowest dark pixel in the margin column must lie above about 692pt; script scratchpad/r8/inkcheck.py). It found that the round-7 sketch on p. 9 ran 33pt below the bottom.
 

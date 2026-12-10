@@ -334,3 +334,49 @@
   - Layout: 30 pages, no overflow, no bare page.
   - Date line updated to "8 December 2026, 05:30". Nothing committed.
 - Preamble (user's request, 2026-12-08): yjj-misc26.sty inlined, only what MT26 uses (README "Preamble" section). PDF pixel-identical; positioning library is needed (3 sketches shift without it). Stale aux/MT26.aux (biblatex) deleted. Then v5/yjj-misc26.sty deleted (build without it pixel-identical) and rounds 9–10 + preamble committed at the user's request.
+- Shortest-trap bound (user's question, 2026-12-08): write-up in claude/trap-length-bound.md, verified by wf_d4582eca-166. No bound in dim and number of orbits alone: L1 (objects O_c tagged by K-tuples, generators rotating the tag) forces length g(K) with d = 1, 2 orbits. With K = max |supp(X)| added, the Shortening Lemma (pigeonhole on R-orbits of the states (X_t, x_t, y_t, z_t), conjugate the tail) gives N <= n^3 (2K+4d+1)^{3K+5d}, for traps alone, independent of Σ; for monoids d and n suffice. Lower bounds: g(K), g(d), (n-1)^2 (example C, d = 1). Not in MT26.tex. Nothing committed after f7da13c.
+- Eleventh round (2026-12-08), details in v5/README.md under "Eleventh round":
+  - The user's seven items:
+    - Transfer Lemma: yf ∈ Y stated explicitly, plus a margin cube (front face f/f′, back face the dashed restrictions; top and bottom do NOT imply back, as there is no edge X → X′);
+    - Def 8: one sentence; the strong-permutation paragraph went;
+    - Lemma 9(c): the map is named, #_{supp Y} X → #_{supp X} Y, with a new proof;
+    - the old (†) was uncited, so it went; old (‡) is now (†);
+    - §4.1: oval shaded (sketchshade), k → K, an abstract Venn note for Claim 11, Claim 12's dichotomy as itemize with the cube note;
+    - Appendix A removed (verbatim in loss-redundancy.md §6).
+  - New §4 running example: the user's map moved to A^(2), q_abc ((a,b) ↦ (a,c), (a,x) ↦ (b,x), rest ↦ (b,a)), restricted to its images L_abc. Δ = the restrictions L_abc → L_bde; composites depend only on their ends; canonical with nontrivial renaming; μ(Δ′) = (0,7) < (1,1); exits Y_1 ⊊ Y_2. §7 closes the loop: Σ = {q_abc} is all low, and its restrictions are Δ plus low maps. Checked by wf_d5353252-f80 (the user's binom(A,2) map is not canonical, and its image is not strong).
+  - Raised with the user, unchanged: the title "-- no traps" now rests on the removed appendix; Claim 10 is left for the user.
+  - Layout: 26 pages, no overflow, no bare page. Date line "8 December 2026, 22:00". Nothing committed.
+  - Follow-up (evening):
+    - Claim 12's T paragraph is now an itemize. Layout fixed: Lemma 22's block note raised by 3 lines; the Γ′ note at "The trick here".
+    - Fixed two slips in the user's new edits: \gen → \Gen in Lemma 9(b); "supp(X) → supp(Y)" → ∪ in Def 8's added sentence.
+    - Simpler proof of Claim 12: workflow wf_1578b90d-f87 (5 angles; refuters plus simplicity referees; judge; 2 final refuters) found none. g on X_i is forced, and there is no uniform transfer, since ⌜⊥⌝ has empty supp_S.
+    - The rotation-fact version (Fact A, plus Fixing Lemma (d) "Rotation") is written up in claude/claim12-rotation.md, with a scratch build in r13/rot.tex. It is not applied; the user decides.
+    - Correction: in the case ⌜x⌝h = ⌜⊥⌝, xf ≠ x always.
+- Twelfth round (2026-12-09), details in v5/README.md under "Twelfth round":
+  - Rotation proof of Claim 12 now in MT26.tex (Fixing Lemma (d), Fact A sentence); claim12-rotation.md marked applied.
+  - The user's five items:
+    - generic-points lemma (b) and Fixing Lemma (c) are same-dimension statements, (c) an iff;
+    - zigzag (Cantor–Bernstein) sketch at (d) and at Claim 12's first bullet;
+    - Fixing Lemma (a) has five clauses (i)–(v), easy downwards, (v) ⇒ (i) the work;
+    - Transfer Lemma: two triangles joined by the tagging, red path = condition;
+    - one running example §3–§7, "two lines" X_ab = {a,b} × A with s, m (top) and q_ab (the user's q on full lines, low), a reverse plan paragraph in §3 and a long note at "Call".
+  - Old examples removed: q_abc/L_abc, (s, e_bc), A∖{a,b} naming, del_a/const_⊥ top/low.
+  - Checked by wf_c6a13498-81f (lemmas ok; two-lines ok after precision fixes; q variant ok; model-theory claims for the reply).
+  - Model-theory tangent answered in the reply only (types over finite real S = S-orbits; #_T = non-forking extension; global types = single orbits up to same-dimension overlap; generic fixing = Fix(f) ∈ p_O).
+  - Layout: 26 pages, no overflow, no bare page; linebreak.py pixel-identical. Date line "9 December 2026, 14:49". Nothing committed.
+- Thirteenth round (2026-12-09, evening), details in v5/README.md under "Thirteenth round":
+  - The user's five items, designed by workflow wf_82355b2a-1ac (one designer + adversarial checker per item), merged by hand:
+    - Transfer Lemma: the round-11 cube is back, the condition's path in red (diagonals are now arrows: hooks on the left, dashed partial identities on the right); the squares are "its back face";
+    - the §3 paragraph "In reverse, …" is gone; the reverse plan lives in the RUNNING note at "Call"; low generator const_ab, the constant (a, b), right absorbing in End(X_ab) (replaces q_ab); a \newpage ends §3;
+    - Claim 11 sketch: # labels in the figure, bread slices Y_1, Y_2, Y_3 = Y_4, Y_5 = Y_6, Y_n (the user's follow-up; was Y_3 = Y_4 = Y_5, Y_6 = Y_7), a time axis with dotted f_j/X_n, thick f_{i+1}, dashed renaming;
+    - Claim 12: g drawn once around a cylinder, x ↦ y and x^π ↦ y^π parallel (flat alternative in the scratchpad, r15/claim12/alt-flat-staircase.tex);
+    - Fixing Lemma (d) restated for S ⊇ supp(g) ∪ supp(Y), no fresh x: gh gen. fixes Orbit_S(x) ⇒ hg gen. fixes Orbit_S(xg); proof via a separate generic x′ and the Morley-measure lemma (b); zigzag colour-coded (Orbit_S(x) red, Orbit_S(xg) blue); Claim 12's first bullet now uses (b), (c), (d).
+  - Reviewed by wf_3ab3f184-837 (math, rendering, fidelity): no errors; nits applied (z_ab → const_ab, "each other's images", cylinder note says z and y, raises adjusted).
+  - Left for the user: base-case note on p. 10 sits below its anchor; points of X_ab written (u, x).
+  - Layout: 26 pages, no overflow, no bare page; p. 10 is full (ink 690pt of 692). linebreak.py pixel-identical. Date line "9 December 2026, 21:06". Nothing committed.
+  - Follow-ups (late): Claim 11 cuts Y_3 = Y_4, Y_5 = Y_6 (the user's "Y5 = Y5" read as Y_5 = Y_6; checked by wf_8e315711-d51); u dropped from the two-lines example (maps written on the lines, no φ); Claim 12 drawn as two cylinders glued along X_0 (f upper, f^π lower, mirrored; g a figure eight). Date line "9 December 2026, 22:24". Nothing committed.
+- Fourteenth round (2026-12-09, night), details in v5/README.md: cylinder under the Fixing Lemma (d) zigzag (one ring, gh at X, hg at Y); π/T Venn diagram on p. 15 (p. 16's Venn now "add y"); running-example investigation in claude/running-examples.md (wf_b11b7b0d-ee3; no switch recommended). Date line "9 December 2026, 23:36". Nothing committed.
+- Fifteenth round (2026-12-10): (d) cylinder steps 1-2-3 tried and reverted (user's version, "Rolled up:" only); p. 11 swap arrow fixed; p. 14 cuts Y_1, Y_2, Y_3 = Y_4, Y_5 = ⋯ = Y_n as top-aligned labels aligned on =, cuts bulging right (the step-n slice went); the unused tuple letter t⃗ in §1's guideline became c⃗. Date line "10 December 2026, 00:45". Nothing committed.
+- Sixteenth round (2026-12-10): finite sets of atoms renamed S, T, C → A, B, C at the user's request (S → A, T → B, 492 math occurrences; guideline in §1 updated). Layout kept by three tweaks: §1.1 display \qquad → \quad; "we have" dropped before supp(x^π) = supp(x)^π; orbit lemma (b) "for some finite A′ and some x′" → "for some x′". Every page starts where it did. Date line "10 December 2026, 00:54". Backup v5/aux/backups/r16-final.tex. Nothing committed.
+  - Follow-up: p. 16 cylinder, the dashed back arc to x^π now stops at u = −152° without shortening (its arrowhead had floated beside x^π). Date line "10 December 2026, 01:14". Backup v5/aux/backups/r16b-final.tex.
+- Seventeenth round (2026-12-10): \leq/\geq → \leqslant/\geqslant (user's request); whole-file review by five reviewers (no mathematical errors; ~30 small fixes applied, list in v5/README.md); .DS_Store untracked; compiled PDF committed as v5/MT26.pdf (copy of aux/MT26.pdf; refresh after edits). Date line "10 December 2026, 02:11". Backup v5/aux/backups/r17-final.tex. Then committed, history kept on branch jingjie/mt26-rewrite, main squashed to one commit on top of "last human", pushed to github.com/Pyxidatol-C/Orbit-finite_Automata_Monoids_and_Categories (public).
