@@ -66,7 +66,7 @@
 \begin{document}
 
 \title{Which automata are monoids? -- no traps}
-\date{Michaelmas Term '26 -- 10 December 2026, 02:11}
+\date{Michaelmas Term '26 -- 10 December 2026, 02:19}
 \author{{Mikołaj Bojańczyk}, {Arka Ghosh}, {Bartek Klin},
 and {Jingjie Yang} (Acknowledgements: Aidan Healy?; Claude Opus 5.5)}
 \maketitle
@@ -474,13 +474,15 @@ So $\mu(\varnothing) = (-\infty, 0)$, and every nonempty $X$ has $\mu(X) \in \N 
 Here too $\supp(X)$ can be replaced by any finite $A \supseteq \supp(X)$:
 by the previous lemma~(b), $\dim(X)$ is the largest dimension of an $A$-orbit of $X$,
 and $\deg(X)$ is the number of $A$-orbits of $X$ of this dimension.
-So $\mu(X)$ can be computed from the $A$-orbits of $X$, which makes the following facts clear.
+So $\mu(X)$ can be computed from the $A$-orbits of $X$;
+in particular, $\mu(\Gen{B} X) = \mu(X)$ for every finite $B$, by the previous lemma.
+This makes the following facts clear.
 \begin{plainlemma}
     Let $X$ and $Y$ be orbit-finite and finitely supported.
     \begin{enumerate}[(a)]
         \item If $X \subseteq Y$, then $\mu(X) \leqslant \mu(Y)$.
         \item Let $X \xrightarrow{f} Y$ be a morphism and $A \supseteq \supp(f)$ finite.
-        Then $f$ maps each $A$-orbit $\Orbit_A(x)$ of $X$ onto the $A$-orbit $\Orbit_A(xf)$,
+        Then $f$ maps each $A$-orbit $\Orbit_A(x)$ of $X$ onto $\Orbit_A(xf)$,
         and $\supp_A(x) \supseteq \supp_A(xf)$, so $\dim(\Orbit_A(xf)) \leqslant \dim(\Orbit_A(x))$.
         Hence $\mu(Xf) \leqslant \mu(X)$.
 
@@ -1564,9 +1566,10 @@ and a morphism that acts canonically satisfies~$(\dagger)$.
 \end{lemma}
 \begin{proof}
     \emph{Step 1: endomorphisms.}
-    Every endomorphism $(X \xrightarrow{f} X) \in \gen{\Delta}$ satisfies $x f = x^{X \to X} = x$
-    for all $x \in \Gen{\supp(X)} X = \Gen{\varnothing} X$.
-    By~$(\dagger)$ and Lemma~\ref{lem:renaming}(b), this already holds for $x \in \Gen{\supp(f)} X$.
+    Let $(X \xrightarrow{f} X) \in \gen{\Delta}$; we show that $f$ acts canonically.
+    As $x^{X \to X} = x$ by Lemma~\ref{lem:renaming}(b),
+    this means that $x f = x$ for all $x \in \Gen{\supp(X)} X = \Gen{\varnothing} X$.
+    So far, $(\dagger)$ gives this only for the $x$ in the smaller set $\Gen{\supp(f)} X$.
     Let $A = \supp(X)$, so that $\supp_A = \supp_X$.
     For every $y \in \Gen{\varnothing} X$, $\Orbit_A(y)$ is an $A$-orbit of $X$ of dimension $\dim(X)$,
     so $\Gen{\supp(f)} \Orbit_A(y) \subseteq \Gen{\supp(f)} X$, and $f$ generically fixes $\Orbit_A(y)$.
@@ -1575,7 +1578,7 @@ and a morphism that acts canonically satisfies~$(\dagger)$.
     otherwise $\sizeOf{\supp_A(x_0 f)} < \dim(X) = \sizeOf{\supp_A(x_0)}$,
     so $\supp_A(x_0) \not\subseteq \supp_A(x_0 f)$, and $f$ is a leak witnessed by $(x_0, A)$.
     Either way, this contradicts the assumption that $\gen{\Delta}$ is trapless and leakless;
-    so $x f = x$ for all $x \in \Gen{\varnothing} X$.
+    so $x f = x$ for all $x \in \Gen{\varnothing} X$, and $f$ acts canonically.
 
     \emph{Step 2: the general case.}
     We would like to say something similar about not just endomorphisms but any morphism in $\gen{\Delta}$.

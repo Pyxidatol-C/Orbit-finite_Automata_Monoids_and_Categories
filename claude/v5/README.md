@@ -450,6 +450,10 @@ Rejected: absorbing supp(X_0) ∪ supp(X_n) into supp(h_i) in Claim 11's bounds 
 
 Layout: 26 pages, no overfull boxes, no overflow; pp. 12, 16, 20, 26 start a line differently, every note still beside its anchor. Date line "10 December 2026, 02:11". Backups v5/aux/backups/r16c-leqslant.tex, r17-final.tex.
 
+Follow-up (the user): Lemma 14, Step 1 opened by asserting what it proves. It now reads "Let X →f X be in ⟨Δ⟩; we show that f acts canonically. As x^{X→X} = x by Lemma 9(b), this means that xf = x for all x ∈ #_supp(X) X = #_∅ X. So far, (†) gives this only for the x in the smaller set #_supp(f) X.", and ends "…, and f acts canonically." Page starts unchanged. Date line "10 December 2026, 02:14". Backup v5/aux/backups/r17b-step1.tex.
+
+Follow-up (the user): restate μ(#_B X) = μ(X), the fact Claim 10's aside relies on (removed from the measure lemma in round 10). It is a plain sentence before the measure lemma: "So μ(X) can be computed from the A-orbits of X; in particular, μ(#_B X) = μ(X) for every finite B, by the previous lemma. This makes the following facts clear." (As an item (c) of the lemma it pushed pp. 7 and 10 off the page.) To keep the page breaks, measure lemma (b) says "onto Orbit_A(xf)" (was "onto the A-orbit Orbit_A(xf)"). The other flagged items stay as they are (the user: "the rest is fine"). Page starts unchanged. Date line "10 December 2026, 02:19". Backup v5/aux/backups/r17c-morley.tex.
+
 **Repository.** .DS_Store is untracked (the .gitignore already listed it). The compiled PDF is committed as v5/MT26.pdf, a copy of aux/MT26.pdf: refresh it after editing the source (aux/ stays ignored).
 
 ## Sixteenth round (A, B, C; 2026-12-10)
